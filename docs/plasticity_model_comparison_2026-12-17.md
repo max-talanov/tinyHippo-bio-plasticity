@@ -1,0 +1,156 @@
+# This project against the most bio-plausible plasticity models and Michele Migliore's recent work
+
+Dec 17, 2026 · Max Talanov · Moved out of [the literature grades report](plasticity_literature_grades_2026-12-07.md), where it was added on Dec 15, 2026, and extended from the two level-10 models to the five highest positions of Table 3a
+
+## What this report compares
+
+This project has two parts:
+
+- **tinyHippo-bio-plasticity**: the specification graded in the literature report ([source document](https://github.com/max-talanov/tinyHippo-bio-plasticity/blob/main/docs/plasticity_up_down_model_2026-11-06.md)). It is one CA1 pyramidal cell with three interneurons in NEURON. Only short-term plasticity runs today. Tag and capture (S4–S6) are specified but not built.
+- **[tinyCA3](https://github.com/max-talanov/tinyCA3)**: it carries the same three levels (release, tag, stored weight) into a small CA3 recurrent network and runs them.
+
+The project is compared with two groups of work:
+
+- **The five highest positions on the bio-plausibility scale** (Table 3a of the literature report): [Rodrigues et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37589251/) and [Mäki-Marttunen et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32729828/) at level 10, [Arslan et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42331308/) at level 8, and [Graupner & Brunel 2007](https://pubmed.ncbi.nlm.nih.gov/18052535/) and [Antunes & Simoes-de-Souza 2018](https://pubmed.ncbi.nlm.nih.gov/29985438/) at level 7. [Khan, Kulasiri & Samarasinghe 2023](https://pubmed.ncbi.nlm.nih.gov/36279957/) is also at level 7, but we read only its abstract, so it is left out of the table.
+- **Michele Migliore's recent work** (2025–2026).
+
+The project's entries come from its documents and code on 15 December 2026. Its process counts use the same rules as Table 3 of the literature report, applied by us to our own models. They are a self-assessment, not a published result.
+
+**Bio-plausibility scale, in short** (full definitions in the literature report):
+
+| Level | Meaning |
+| --- | --- |
+| 0 | Phenomenological rule on one weight, rate or binary units |
+| 1 | Spike-based rule on point neurons |
+| 2 | Rule plus abstract slow variables |
+| 3 | Calcium rule with no enzymes |
+| 4 | Calcium rule with abstract tags and PRPs |
+| 5 | Calcium from receptor and channel currents in multicompartment Hodgkin–Huxley cells |
+| 6 | Lumped biochemistry |
+| 7 | Mass-action network at a synapse only |
+| 8 | Network coupled to a spiking point neuron |
+| 9 | Deterministic network with a compartmental neuron |
+| 10 | Stochastic or spatial network with a compartmental neuron |
+
+## The five most bio-plausible models against this project
+
+**Table 1.** The top five of Table 3a against this project.
+
+| | [Rodrigues et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37589251/) | [Mäki-Marttunen et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32729828/) | [Arslan et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42331308/) | [Graupner & Brunel 2007](https://pubmed.ncbi.nlm.nih.gov/18052535/) | [Antunes & Simoes-de-Souza 2018](https://pubmed.ncbi.nlm.nih.gov/29985438/) | tinyHippo-bio-plasticity | tinyCA3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Region and synapse | CA3→CA1 (Schaffer collateral) spine | Neocortex, layer 2/3 pyramidal cell; data from visual and other cortical areas | Generic glutamatergic synapse; protocols from hippocampal LTP | Generic synapse; STDP protocols from hippocampal and cortical experiments | Dendritic segment with 5 spines; motivated by CA3→CA1 synapses | CA1 pyramidal cell, Schaffer collateral input, with PV basket, bistratified and O-LM interneurons | CA3 recurrent collaterals (all-to-all, 600 synapses) |
+| Neuron | Two compartments (soma and dendrite) plus a spine; Hodgkin–Huxley channels, stochastic | Multicompartment layer 2/3 pyramidal cell (Markram et al. 2015) | Izhikevich point neuron | None | None; no electrical activity | Bezaire et al. 2016 cells, calibrated at 34 °C | Pyramidal cell with soma, dendrite and axon and Bezaire channels; Bezaire basket cells |
+| Network | None | None | None: one neuron with several synapses | None: one synapse | None: 5 neighbouring spines | Four cells and 11 projections, pilot only | 72 cells: 25 pyramidal, 25 basket, EC and DG inputs, SWR trigger cells |
+| Release | Stochastic vesicle release from docked and reserve pools | Not modelled; calcium inputs are imposed | Not modelled; HFS, TBS and LFS as presynaptic spike trains | Not modelled; short-term depression named only as an unpublished extension | Not modelled | Tsodyks–Markram STP, verified to 8e-14; A1R and GABA_B presynaptic inhibition | Tsodyks–Markram STP on every synapse |
+| Induction signal | Calcium from stochastic AMPA, NMDA (GluN2A, GluN2B) and VGCC (R, T, L) channels, with backpropagating action potentials | NMDAR calcium flux computed in the multicompartment cell, then fed to the biochemical model | Calcium through NMDAR currents of the Izhikevich neuron | Calcium transients from presynaptic spikes (NMDAR) and backpropagating spikes, summed supralinearly; no neuron | Changes of AMPAR phosphorylation and trafficking rates set LTP and LTD; no calcium | Planned: an abstract segment signal through an NMDAR-like sigmoid (Eq. 2), no calcium yet | Abstract calcium that jumps at each pre- and postsynaptic spike ([Luboeinski & Tetzlaff 2021](https://doi.org/10.1038/s42003-021-01778-y)); not computed from the NMDA current |
+| Enzymes and molecules | CaMKII and calcineurin | CaMKII, PKA, PKC, calcineurin and PP1, with β-adrenergic, cholinergic and mGluR inputs | CaM, CaMKII, PKA, PP2B, PP1, I1 and MAPK, with transcription factors | Six-subunit CaMKII holoenzyme, PP1, inhibitor-1, PKA and calcineurin | AMPARs in the membrane, endosomes and the PSD, moving by exocytosis, endocytosis and lateral diffusion (MCell particles) | None | None |
+| Weight readout | Geometric readout of the joint CaMKII–calcineurin trajectory into a stochastic LTP/LTD switch | GluA1 and GluA2 subunit counts, assembled into AMPAR tetramers | AMPAR conductance ḡAMPA, from early and late weight variables | Bistable UP and DOWN states of CaMKII phosphorylation | Number of AMPARs in each PSD | Planned: base weight plus tag plus captured weight (Eq. 18) | W = 1 + T + z: early weight T and captured weight z |
+| Time covered | Milliseconds to about one minute of induction | Induction protocols with neuromodulator pulses of minutes | Minutes to hours: E-LTP and L-LTP, with stimuli 10–40 min apart | One STDP protocol (60 pairs at 1 Hz) and the stable states after it | The first minutes of LTP and LTD | Milliseconds to seconds today; hours planned | Milliseconds to 8 hours, in real time |
+| Tag, PRPs and late phase | None | None (no protein synthesis) | Tags from CaMKII and PKA; one gene product shared by all synapses; capture into L-LTP | None; bistability stores the change | None | Planned (S4) | Tags, one PRP pool per cell, capture into z; DA and 5-HT open a synthesis window |
+| Heterosynaptic change | None | None | Through the shared gene product only | None | Neighbouring spines lose AMPARs when others gain them | None | None |
+| Replay and sleep | None | None | None | None | None | Imposed input, planned | SWR-triggered replay through the CA3 → EC loop; replay depresses through the calcium rule; sleep downscaling on a test bench |
+| Validation | Nine published ex vivo experiments with one parameter set, including age, temperature and external calcium and magnesium | Neuromodulator-gated STDP in visual cortex; fitted to data from several cortical areas | Qualitative: tag and capture, cooperativity, and CaMKII and PKA inhibition | Qualitative: STDP and presynaptic stimulation protocols | Qualitative: compared with control runs, no fit to data | Closed-form checks of each mechanism; cells fitted to Bezaire targets | Numpy reference of the STC equations; pilot runs over 5 seeds |
+| Processes of the 23 | 🟨 5: U1, U2, U3, D1, D4a | 🟨 4: U1, U3, U4, D7 | 🟨 6: U1, U3, U4, U5, U6, D4a | 🟨 4: U1, U3, D4a, D5 | 🟨 4: U4, D4a, D6, D8 | Running: 🟨 4 (U1, U2, D1, D2); with S4–S6: 🟧 9 (adds U3–U7) | 🟥 10: U1–U7, D1, D4a, D8 |
+| Bio-plausibility level | 🟥 10 | 🟥 10 | 🟧 8 | 🟧 7 | 🟧 7 | No long-term rule yet; S4 as planned about 🟩 3, and 🟨 5 once the segment signal reads NMDAR calcium (Limit 1 of the source document) | 🟨 4: calcium rule with abstract tags and PRPs, on compartmental cells |
+| Software | Julia (Catalyst.jl) | NeuroRD and NEURON RxD | Python (Brian2) | Not checked | CellBlender and MCell | NEURON | NEURON, with offline numpy integration between spiking blocks |
+
+**What the top five have that this project lacks.**
+
+- **Biochemistry.** All five produce plasticity from named molecules: enzymes in four of them, AMPAR trafficking in Antunes 2018. This project has none. tinyCA3 uses a two-threshold calcium rule, and tinyHippo-bio-plasticity plans an abstract segment signal.
+- **Calcium from currents.** In Rodrigues 2023, Mäki-Marttunen 2020 and Arslan 2026, calcium comes from NMDA receptors, and in Rodrigues 2023 also from voltage-gated calcium channels and backpropagating spikes. Graupner & Brunel 2007 shape their calcium transients after the same sources. In tinyCA3 calcium jumps by a fixed amount at each spike, so dendritic voltage does not change it, although the cells have the Bezaire channels that could supply it.
+- **Stored state without a weight variable.** Graupner & Brunel 2007 store the change in a bistable CaMKII switch. In tinyCA3 the stored weight z is a variable that the rule writes.
+- **Noise.** Rodrigues 2023 shows that stochastic release and channel gating change the outcome of some protocols, and Antunes 2018 moves single receptors. This project is deterministic.
+- **Validation over many protocols.** Rodrigues 2023 fits nine ex vivo experiments with one parameter set, across age, temperature and ion concentrations. This project has not yet compared its induction to any LTP or LTD protocol.
+
+**What this project has that they lack.**
+
+- **Time.** Four of the five stop at induction, within minutes. Arslan 2026 reaches L-LTP over hours, at a few synapses of one point neuron. tinyCA3 runs tags, PRPs and capture over 8 hours in real time, in a network.
+- **Network.** All five are one synapse, a few spines or one cell. tinyCA3 has 600 plastic recurrent synapses, inhibition and a replay loop.
+- **Tag and capture with neuromodulation and replay.** Only Arslan 2026 has tag and capture, and none of the five has neuromodulated PRP synthesis or replay. In tinyCA3, DA and 5-HT gate PRP synthesis, and replay acts on tags.
+- **Breadth.** tinyCA3 has 10 of the 23 processes. The top five have 4–6. The broadest published model, [Tomé 2022](https://pubmed.ncbi.nlm.nih.gov/35149680/), also has 10, but at level 2 rather than 4.
+
+**What each of the five offers this project.**
+
+- **Rodrigues 2023** models the same synapse as tinyHippo-bio-plasticity (Schaffer collateral to CA1). Its calcium sources and its CaMKII–calcineurin readout could replace the calcium rule, and its nine protocols could test the result.
+- **Mäki-Marttunen 2020** shows how neuromodulators act through PKA and PKC on induction. tinyCA3 uses DA and 5-HT only on PRP synthesis.
+- **Arslan 2026** is the closest in structure: enzymes set the tag, and a shared gene product is captured. Its CaMKII and PKA tag inputs could replace the abstract tag of tinyCA3 at a cost that fits a point neuron.
+- **Graupner & Brunel 2007** give a small CaMKII–PP1 switch with depotentiation (D5), which neither part of this project has.
+- **Antunes 2018** gives heterosynaptic depression through a shared receptor pool (D6), which Eq. 13 of the source document specifies and neither part builds yet.
+
+**How to close the gap.** Two steps take this project up the scale:
+
+1. Compute calcium from the NMDA current, and later from VGCCs, in the Bezaire compartments. This reaches level 5.
+2. Drive a CaMKII–calcineurin pair from that calcium and set the tag from their readout, as in Rodrigues 2023 or Arslan 2026. This reaches level 8–10, depending on the neuron and on noise.
+
+Each step would be tested against the nine protocols of Rodrigues 2023. The cost of stochastic biochemistry at 600 synapses over 8 hours has not been estimated. A deterministic version at each synapse, as in Arslan 2026, may be needed for tinyCA3.
+
+## Michele Migliore's recent work against this project
+
+We searched PubMed and Europe PMC (preprints included) for Michele Migliore's papers of 2025–2026 and read the three closest to this project in full:
+
+- **[Fiasconaro, Arenare, Migliore & Migliore 2026](https://doi.org/10.21203/rs.3.rs-11597553/v1)**, his latest: a Research Square preprint of 24 November 2026, not yet peer-reviewed.
+- **[Librizzi et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42889214/)**: his latest with long-term plasticity.
+- **[Manara, Mele & Migliore 2025](https://pubmed.ncbi.nlm.nih.gov/40998967/)**: dopamine and plasticity in a CA1 pyramidal cell.
+
+Other 2026 papers with him as co-author have no synaptic plasticity: a web tool for point-neuron circuits (Ali et al. 2026, *Sci Rep*) and two bioRxiv preprints, on the axon initial segment and on model degeneracy. None of the three papers below was in the search behind the literature report. By the rules of its Table 3 they would have 3, 3 and 2 processes, so none would enter that table, and they are not added to its counts.
+
+**Table 2.** Michele Migliore's recent work against this project.
+
+| | [Fiasconaro 2026](https://doi.org/10.21203/rs.3.rs-11597553/v1) (preprint) | [Librizzi 2026](https://pubmed.ncbi.nlm.nih.gov/42889214/) | [Manara 2025](https://pubmed.ncbi.nlm.nih.gov/40998967/) | tinyHippo-bio-plasticity | tinyCA3 |
+| --- | --- | --- | --- | --- | --- |
+| Question | How many co-active synapses fire each principal cell along EC → DG → CA3 → CA1 | Whether blocking GluN2B in part restores memory storage and recall in early Alzheimer's disease | Why lower dopamine prevents LTP although it raises CA1 excitability | Upscaling and downscaling at a CA1 synapse; tag and capture | Tag and capture with replay in a CA3 recurrent network |
+| Cells | Morphologically detailed granule cell, CA3 pyramidal cell (after Hemond) and CA1 pyramidal cell, with many channel types; three CA3 firing types | 100 CA1 pyramidal cells with 15 compartments each, and basket, axo-axonic, bistratified and O-LM interneurons ([Bianchi et al. 2014](https://modeldb.science/151126)) | One reconstructed rat CA1 pyramidal cell; Na, KDR, KA, Ih, Ca and BK/SK channels | Bezaire et al. 2016 CA1 cells | Bezaire channels in a soma–dendrite–axon pyramidal cell; Bezaire basket cells |
+| Network | None: single presynaptic–postsynaptic pairs, no inhibition | CA1 network; CA3, EC and septum as spike sources | None | Four cells, pilot | 72 cells with a CA3 → EC → DG → CA3 loop |
+| Short-term plasticity | Tsodyks–Markram, fitted per stage (EC→DG, mossy fibre, Schaffer collateral) | Not stated | None | Tsodyks–Markram, verified | Tsodyks–Markram on every synapse |
+| Long-term rule | None | Rule driven by GluN2B (LTP) and GluN2A (LTD) NMDAR currents and voltage (Dainauskas et al. 2023), on CA3→CA1 synapses only | Instantaneous STDP update; the authors state that it leaves out the biochemistry to keep network use affordable | Planned: segment signal, tag, PRP pool, capture | Two-threshold calcium rule with tags, PRP pools and capture |
+| Tag, PRPs, replay | None | None; recall is pattern completion within a theta cycle | None | Planned | Yes |
+| Neuromodulation | None | None | Static dopamine level acting on KA, SK and BK channels | None | DA and 5-HT open a PRP synthesis window |
+| Processes of the 23 | 🟩 3: U1, U2, D1 | 🟩 3: U1, U3, D4a | 🟩 2: U1, U3 | Running 🟨 4; planned 🟧 9 | 🟥 10 |
+| Bio-plausibility level | No long-term rule | 🟨 about 5: the rule reads NMDAR subunit currents in compartmental cells, not calcium | 🟦 1 | No long-term rule yet; planned about 🟩 3 | 🟨 4 |
+| Code | ModelDB 2041699 | Built on ModelDB 151126 | ModelDB and EBRAINS-Italy, announced | GitHub | GitHub |
+
+**What Migliore's group has that this project lacks.**
+
+- **Cell models.** Their cells are morphologically detailed and checked against firing data, including a CA3 pyramidal cell with three firing types. tinyCA3 uses Bezaire channels, which were fitted for CA1, in a three-section CA3 cell.
+- **Calibrated synaptic thresholds.** Fiasconaro 2026 gives the number of synchronous contacts that fires each cell type.
+  - **CA1:** about 5 Schaffer collateral synapses at 0.886 nS give half-activation. tinyHippo-bio-plasticity borrows 0.6 nS from PC → PC, and asks Migliore for a CA1 value (question 3 of [questions_for_michele_migliore.md](https://github.com/max-talanov/tinyHippo-bio-plasticity/blob/main/docs/questions_for_michele_migliore.md)).
+  - **CA3:** about 63–68 mossy-fibre contacts in one volley, more than the roughly 37 contacts of one granule cell. Repeated input at 10–20 Hz lowers this to 20–30, through facilitation. tinyCA3 treats each DG unit as detonator-like, so its DG drive can be checked against these numbers.
+- **NMDAR subunits.** Librizzi 2026 separates GluN2B-driven LTP from GluN2A-driven LTD. This project has NMDA without subunits: the tinyCA3 synapse has an NMDA current, while tinyHippo-bio-plasticity plans one. Subunit currents would be a step towards D10, the GluN2A/2B threshold shift.
+- **Dopamine on excitability.** Manara 2025 shows that dopamine changes dendritic channels, and through them back-propagation and LTP. In tinyCA3, dopamine acts only on PRP synthesis.
+
+**What this project has that their recent work lacks.**
+
+- **Time.** None of the three papers goes beyond induction or one recall session. tinyCA3 runs tags, PRPs and capture over 8 hours.
+- **Tag and capture, replay and gated PRP synthesis.** None of the three papers has any of these.
+- **Breadth.** tinyCA3 has 10 of the 23 processes; the three papers have 2–3 each.
+
+**What could be taken over.**
+
+1. The Fiasconaro 2026 CA3 pyramidal cell (ModelDB 2041699), in place of the Bezaire-channel cell in tinyCA3.
+2. Their synaptic thresholds, as targets for the drive in tinyCA3 and for the SC conductance in tinyHippo-bio-plasticity.
+3. The GluN2A/GluN2B split, as the source of the calcium signal once it is computed from currents. This is step 1 under "How to close the gap" above.
+
+## Limits
+
+- The project's process counts and levels are our own assessment of our own code and specification.
+- The rows for Arslan 2026, Graupner & Brunel 2007 and Antunes 2018 were added on 17 December 2026 from the full texts already read for the literature report. Fields marked "Not checked" were not found in those texts.
+- Khan 2023, tied at level 7, is left out because only its abstract was read.
+
+## Sources
+
+**The five most bio-plausible models.** Read in full for the literature report.
+
+- Rodrigues et al. 2023 †, *eLife* 12:e80152; full text. [PMID 37589251](https://pubmed.ncbi.nlm.nih.gov/37589251/)
+- Mäki-Marttunen et al. 2020 †, *eLife* 9:e55714; full text. [PMID 32729828](https://pubmed.ncbi.nlm.nih.gov/32729828/)
+- Arslan et al. 2026 †, *Neurobiol Learn Mem* 226:108184; full text of the bioRxiv preprint, v1 of 2 December 2025 ([doi:10.64898/2025.12.01.691560](https://doi.org/10.64898/2025.12.01.691560)). [PMID 42331308](https://pubmed.ncbi.nlm.nih.gov/42331308/)
+- Graupner & Brunel 2007, *PLoS Comput Biol* 3:e221; full text. [PMID 18052535](https://pubmed.ncbi.nlm.nih.gov/18052535/)
+- Antunes & Simoes-de-Souza 2018 †, *Sci Rep* 8:10349; full text. [PMID 29985438](https://pubmed.ncbi.nlm.nih.gov/29985438/)
+- Khan, Kulasiri & Samarasinghe 2023 †, *J Theor Biol* 556:111326; abstract only. [PMID 36279957](https://pubmed.ncbi.nlm.nih.gov/36279957/)
+
+**Michele Migliore's recent work.** Read in full; not part of the counts in the literature report.
+
+- Fiasconaro, Arenare, Migliore & Migliore 2026 †, Research Square preprint, posted 24 November 2026, not peer-reviewed; full text. [doi:10.21203/rs.3.rs-11597553/v1](https://doi.org/10.21203/rs.3.rs-11597553/v1)
+- Librizzi, Seppälä, Linne, Migliore & Saudargiene 2026 †, *Front Comput Neurosci*; full text. [PMID 42889214](https://pubmed.ncbi.nlm.nih.gov/42889214/)
+- Manara, Mele & Migliore 2025 †, *Sci Rep*; full text. [PMID 40998967](https://pubmed.ncbi.nlm.nih.gov/40998967/)
+
+† published 2012 or later.
