@@ -16,21 +16,21 @@ The project is compared with two groups of work:
 
 The project's entries come from its documents and code on 15 December 2026. Its process counts use the same rules as Table 3 of the literature report, applied by us to our own models. They are a self-assessment, not a published result.
 
-**Bio-plausibility scale, in short** (full definitions in the literature report):
+**Table 0.** Bio-plausibility scale, in short (full definitions in the literature report). Colour runs from red, least bio-plausible, to green, most bio-plausible: 🟥 0–1, 🟧 2–3, 🟨 4–6, 🟩 7–10.
 
 | Level | Meaning |
 | --- | --- |
-| 0 | Phenomenological rule on one weight, rate or binary units |
-| 1 | Spike-based rule on point neurons |
-| 2 | Rule plus abstract slow variables |
-| 3 | Calcium rule with no enzymes |
-| 4 | Calcium rule with abstract tags and PRPs |
-| 5 | Calcium from receptor and channel currents in multicompartment Hodgkin–Huxley cells |
-| 6 | Lumped biochemistry |
-| 7 | Mass-action network at a synapse only |
-| 8 | Network coupled to a spiking point neuron |
-| 9 | Deterministic network with a compartmental neuron |
-| 10 | Stochastic or spatial network with a compartmental neuron |
+| 🟥 0 | Phenomenological rule on one weight, rate or binary units |
+| 🟥 1 | Spike-based rule on point neurons |
+| 🟧 2 | Rule plus abstract slow variables |
+| 🟧 3 | Calcium rule with no enzymes |
+| 🟨 4 | Calcium rule with abstract tags and PRPs |
+| 🟨 5 | Calcium from receptor and channel currents in multicompartment Hodgkin–Huxley cells |
+| 🟨 6 | Lumped biochemistry |
+| 🟩 7 | Mass-action network at a synapse only |
+| 🟩 8 | Network coupled to a spiking point neuron |
+| 🟩 9 | Deterministic network with a compartmental neuron |
+| 🟩 10 | Stochastic or spatial network with a compartmental neuron |
 
 ## The most bio-plausible models against this project
 
@@ -51,7 +51,7 @@ The project's entries come from its documents and code on 15 December 2026. Its 
 | Replay and sleep | None | None | None | None | None | None | Imposed input, planned | SWR-triggered replay through the CA3 → EC loop; replay depresses through the calcium rule; sleep downscaling on a test bench |
 | Validation | Nine published ex vivo experiments with one parameter set, including age, temperature and external calcium and magnesium | Neuromodulator-gated STDP in visual cortex; fitted to data from several cortical areas | Qualitative: tag and capture, cooperativity, and CaMKII and PKA inhibition | Qualitative: STDP and presynaptic stimulation protocols | Qualitative: compared with control runs, no fit to data | Qualitative: tag time courses against published data; PP1 and protein-synthesis-block runs; no fit | Closed-form checks of each mechanism; cells fitted to Bezaire targets | Numpy reference of the STC equations; pilot runs over 5 seeds |
 | Processes of the 23 | 🟨 5: U1, U2, U3, D1, D4a | 🟨 4: U1, U3, U4, D7 | 🟨 6: U1, U3, U4, U5, U6, D4a | 🟨 4: U1, U3, D4a, D5 | 🟨 4: U4, D4a, D6, D8 | 🟩 3: U3, U5, U6 | Running: 🟨 4 (U1, U2, D1, D2); with S4–S6: 🟧 9 (adds U3–U7) | 🟥 10: U1–U7, D1, D4a, D8 |
-| Bio-plausibility level | 🟥 10 | 🟥 10 | 🟧 8 | 🟧 7 | 🟧 7 | 🟧 7 | No long-term rule yet; S4 as planned about 🟩 3, and 🟨 5 once the segment signal reads NMDAR calcium (Limit 1 of the source document) | 🟨 4: calcium rule with abstract tags and PRPs, on compartmental cells |
+| Bio-plausibility level | 🟩 10 | 🟩 10 | 🟩 8 | 🟩 7 | 🟩 7 | 🟩 7 | No long-term rule yet; S4 as planned about 🟧 3, and 🟨 5 once the segment signal reads NMDAR calcium (Limit 1 of the source document) | 🟨 4: calcium rule with abstract tags and PRPs, on compartmental cells |
 | Software | Julia (Catalyst.jl) | NeuroRD and NEURON RxD | Python (Brian2) | Not checked | CellBlender and MCell | Virtual Cell (VCell); SBML code shared | NEURON | NEURON, with offline numpy integration between spiking blocks |
 
 **What the six models have that this project lacks.**
@@ -96,9 +96,9 @@ We searched PubMed and Europe PMC (preprints included) for Michele Migliore's pa
 
 Other 2026 papers with him as co-author have no synaptic plasticity: a web tool for point-neuron circuits (Ali et al. 2026, *Sci Rep*) and two bioRxiv preprints, on the axon initial segment and on model degeneracy. None of the three papers below was in the search behind the literature report. By the rules of its Table 3 they would have 3, 3 and 2 processes, so none would enter that table, and they are not added to its counts.
 
-**Table 2.** Michele Migliore's recent work against this project.
+**Table 2.** Michele Migliore's recent work against this project. The table is wider than the page: scroll it sideways.
 
-| | [Fiasconaro 2026](https://doi.org/10.21203/rs.3.rs-11597553/v1) (preprint) | [Librizzi 2026](https://pubmed.ncbi.nlm.nih.gov/42889214/) | [Manara 2025](https://pubmed.ncbi.nlm.nih.gov/40998967/) | tinyHippo-bio-plasticity | tinyCA3 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | [Fiasconaro 2026](https://doi.org/10.21203/rs.3.rs-11597553/v1) (preprint)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | [Librizzi 2026](https://pubmed.ncbi.nlm.nih.gov/42889214/)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | [Manara 2025](https://pubmed.ncbi.nlm.nih.gov/40998967/)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | tinyHippo-bio-plasticity<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | tinyCA3<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | --- | --- | --- | --- |
 | Question | How many co-active synapses fire each principal cell along EC → DG → CA3 → CA1 | Whether blocking GluN2B in part restores memory storage and recall in early Alzheimer's disease | Why lower dopamine prevents LTP although it raises CA1 excitability | Upscaling and downscaling at a CA1 synapse; tag and capture | Tag and capture with replay in a CA3 recurrent network |
 | Cells | Morphologically detailed granule cell, CA3 pyramidal cell (after Hemond) and CA1 pyramidal cell, with many channel types; three CA3 firing types | 100 CA1 pyramidal cells with 15 compartments each, and basket, axo-axonic, bistratified and O-LM interneurons ([Bianchi et al. 2014](https://modeldb.science/151126)) | One reconstructed rat CA1 pyramidal cell; Na, KDR, KA, Ih, Ca and BK/SK channels | Bezaire et al. 2016 CA1 cells | Bezaire channels in a soma–dendrite–axon pyramidal cell; Bezaire basket cells |
@@ -108,7 +108,7 @@ Other 2026 papers with him as co-author have no synaptic plasticity: a web tool 
 | Tag, PRPs, replay | None | None; recall is pattern completion within a theta cycle | None | Planned | Yes |
 | Neuromodulation | None | None | Static dopamine level acting on KA, SK and BK channels | None | DA and 5-HT open a PRP synthesis window |
 | Processes of the 23 | 🟩 3: U1, U2, D1 | 🟩 3: U1, U3, D4a | 🟩 2: U1, U3 | Running 🟨 4; planned 🟧 9 | 🟥 10 |
-| Bio-plausibility level | No long-term rule | 🟨 about 5: the rule reads NMDAR subunit currents in compartmental cells, not calcium | 🟦 1 | No long-term rule yet; planned about 🟩 3 | 🟨 4 |
+| Bio-plausibility level | No long-term rule | 🟨 about 5: the rule reads NMDAR subunit currents in compartmental cells, not calcium | 🟥 1 | No long-term rule yet; planned about 🟧 3 | 🟨 4 |
 | Code | ModelDB 2041699 | Built on ModelDB 151126 | ModelDB and EBRAINS-Italy, announced | GitHub | GitHub |
 
 **What Migliore's group has that this project lacks.**

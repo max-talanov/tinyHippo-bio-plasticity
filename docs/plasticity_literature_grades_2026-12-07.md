@@ -116,21 +116,21 @@ A level of "2 (partial)" means that the sensor or the effector is still open. Th
 
 Models with three processes. Before 2012: [Markram, Wang & Tsodyks 1998](https://pubmed.ncbi.nlm.nih.gov/9560274/) (U1, U2, D1); [van Rossum, Bi & Turrigiano 2000](https://pubmed.ncbi.nlm.nih.gov/11102489/) (U3, D4a, D12); [Shouval, Bear & Cooper 2002](https://pubmed.ncbi.nlm.nih.gov/12136127/) (U1, U3, D4a); [Káli & Dayan 2004](https://pubmed.ncbi.nlm.nih.gov/14983183/) (U3, U7, U8); [Miller et al. 2005](https://pubmed.ncbi.nlm.nih.gov/15819604/) (U3, D5, D14); [Earnshaw & Bressloff 2006](https://pubmed.ncbi.nlm.nih.gov/17122061/) (U4, D4a, D8); [Smolen, Baxter & Byrne 2006](https://pubmed.ncbi.nlm.nih.gov/16415049/) (U3, U5, U6); [Olcese, Esser & Tononi 2010](https://doi.org/10.1152/jn.00593.2010) (U3, D4a, D11); [Tetzlaff et al. 2011](https://pubmed.ncbi.nlm.nih.gov/22203799/) (U3, D4a, D12). From 2012: [Cui et al. 2016](https://doi.org/10.7554/eLife.13185) (U1, U3, D4b); [Triesch, Vo & Hafner 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6181566/) (U4, D6, D12); [González-Rueda et al. 2018](https://pubmed.ncbi.nlm.nih.gov/29503184/) (U3, D3, D4a); [Capone et al. 2019](https://pubmed.ncbi.nlm.nih.gov/31222151/) (U3, D4a, D11); [Deperrois & Graupner 2020](https://pubmed.ncbi.nlm.nih.gov/32976516/) (U3, D1, D4a); [Ecker et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35040779/) (U1, U3, U7); [Fuchsberger et al. 2022](https://pubmed.ncbi.nlm.nih.gov/36226826/) (U3, U6, D4a); [Singh, Norman & Schapiro 2022](https://pubmed.ncbi.nlm.nih.gov/36279437/) (U7, U8, D1); [Jauch et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38917228/) (U3, U7, D4a); [Kinoshita et al. 2025](https://pubmed.ncbi.nlm.nih.gov/40504782/) (U3, D4a, D11); [Baron et al. 2026](https://pubmed.ncbi.nlm.nih.gov/41964401/) (U3, U7, D4a).
 
-**Bio-plausibility scale (0–10).** How close a model's plasticity comes to the biochemistry that produces it. The level is set by the plasticity mechanism first; the neuron model separates the top levels, where the biochemistry is driven by a neuron's own voltage and calcium.
+**Bio-plausibility scale (0–10).** How close a model's plasticity comes to the biochemistry that produces it. The level is set by the plasticity mechanism first; the neuron model separates the top levels, where the biochemistry is driven by a neuron's own voltage and calcium. Colour runs the opposite way from the grades above: from red, least bio-plausible, to green, most bio-plausible (🟥 0–1, 🟧 2–3, 🟨 4–6, 🟩 7–10).
 
 | Level | Plasticity implementation | Neuron or substrate |
 | --- | --- | --- |
-| 🟦 0 | Phenomenological rule on one weight (Hebbian, rate-based STDP) | Rate or binary units |
-| 🟦 1 | Phenomenological spike-based rule on one weight (pair or triplet STDP, voltage rule) | Spiking point neurons |
-| 🟩 2 | Phenomenological rule plus abstract slow variables: consolidated reference weight, abstract tags and PRPs, or discrete synaptic states | Any |
-| 🟩 3 | Calcium rule: the weight follows a calcium variable through thresholds, with no named enzymes | Any |
+| 🟥 0 | Phenomenological rule on one weight (Hebbian, rate-based STDP) | Rate or binary units |
+| 🟥 1 | Phenomenological spike-based rule on one weight (pair or triplet STDP, voltage rule) | Spiking point neurons |
+| 🟧 2 | Phenomenological rule plus abstract slow variables: consolidated reference weight, abstract tags and PRPs, or discrete synaptic states | Any |
+| 🟧 3 | Calcium rule: the weight follows a calcium variable through thresholds, with no named enzymes | Any |
 | 🟨 4 | Calcium rule with abstract tags and PRPs | Point neurons, possibly with dendritic subunits |
 | 🟨 5 | Calcium rule with calcium from receptor and channel currents | Multicompartment neurons with Hodgkin–Huxley channels |
 | 🟨 6 | Lumped biochemistry: a few named molecules (PKMζ, CaMKII, a generic phosphatase) in simplified reactions | Synapse only |
-| 🟧 7 | Mass-action network of named kinases and phosphatases, or of receptor trafficking | Synapse or spine only; calcium imposed or from spike times |
-| 🟧 8 | Mass-action network at each synapse, with calcium and AMPA current coupled to a spiking neuron | Spiking point neuron |
-| 🟧 9 | Deterministic mass-action network with calcium from a compartmental neuron | Multicompartment neuron with Hodgkin–Huxley channels |
-| 🟥 10 | Stochastic or spatial biochemical network of named enzymes, with calcium from a compartmental neuron | Multicompartment neuron with Hodgkin–Huxley channels |
+| 🟩 7 | Mass-action network of named kinases and phosphatases, or of receptor trafficking | Synapse or spine only; calcium imposed or from spike times |
+| 🟩 8 | Mass-action network at each synapse, with calcium and AMPA current coupled to a spiking neuron | Spiking point neuron |
+| 🟩 9 | Deterministic mass-action network with calcium from a compartmental neuron | Multicompartment neuron with Hodgkin–Huxley channels |
+| 🟩 10 | Stochastic or spatial biochemical network of named enzymes, with calcium from a compartmental neuron | Multicompartment neuron with Hodgkin–Huxley channels |
 
 The levels rank how plasticity is produced, not the overall quality of a model: a calcium rule at level 3 can run on a simpler neuron than an STDP rule at level 2. No model in Table 3 reaches level 9; the two at level 10 differ in how they couple the neuron to the biochemistry: [Rodrigues 2023](https://pubmed.ncbi.nlm.nih.gov/37589251/) runs them in one simulation, while [Mäki-Marttunen 2020](https://pubmed.ncbi.nlm.nih.gov/32729828/) feeds calcium from the neuron model into a separate biochemical simulation.
 
@@ -138,11 +138,11 @@ The levels rank how plasticity is produced, not the overall quality of a model: 
 
 | Level | Study | Processes in one model | Neuron model | Why this level |
 | --- | --- | --- | --- | --- |
-| 🟥 10 | [Rodrigues et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37589251/) † | 🟨 5 | Two-compartment, HH channels | Stochastic CaMKII and calcineurin in a spine with stochastic receptors and channels, on a two-compartment neuron with HH channels |
-| 🟥 10 | [Mäki-Marttunen et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32729828/) † | 🟨 4 | Compartmental, HH channels | Stochastic reaction–diffusion network of CaMKII, PKA, PKC, PP2B and PP1 (NeuroRD), with calcium from a multicompartment L2/3 pyramidal cell |
-| 🟧 8 | [Arslan et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42331308/) † | 🟨 6 | Point spiking (Izhikevich) | Mass-action network of CaMKII, PKA, PP2B and PP1 at each synapse, coupled to an Izhikevich neuron through AMPA and NMDA currents |
-| 🟧 7 | [Graupner & Brunel 2007](https://pubmed.ncbi.nlm.nih.gov/18052535/) | 🟨 4 | Synapse only | Mass-action CaMKII–PP1 switch with calcineurin and inhibitor-1; calcium and voltage from spike times, no neuron model |
-| 🟧 7 | [Antunes & Simoes-de-Souza 2018](https://pubmed.ncbi.nlm.nih.gov/29985438/) † | 🟨 4 | Spiny dendrite, no spikes | Particle-based stochastic AMPAR trafficking in a 3D spiny dendrite (MCell); no electrical activity |
+| 🟩 10 | [Rodrigues et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37589251/) † | 🟨 5 | Two-compartment, HH channels | Stochastic CaMKII and calcineurin in a spine with stochastic receptors and channels, on a two-compartment neuron with HH channels |
+| 🟩 10 | [Mäki-Marttunen et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32729828/) † | 🟨 4 | Compartmental, HH channels | Stochastic reaction–diffusion network of CaMKII, PKA, PKC, PP2B and PP1 (NeuroRD), with calcium from a multicompartment L2/3 pyramidal cell |
+| 🟩 8 | [Arslan et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42331308/) † | 🟨 6 | Point spiking (Izhikevich) | Mass-action network of CaMKII, PKA, PP2B and PP1 at each synapse, coupled to an Izhikevich neuron through AMPA and NMDA currents |
+| 🟩 7 | [Graupner & Brunel 2007](https://pubmed.ncbi.nlm.nih.gov/18052535/) | 🟨 4 | Synapse only | Mass-action CaMKII–PP1 switch with calcineurin and inhibitor-1; calcium and voltage from spike times, no neuron model |
+| 🟩 7 | [Antunes & Simoes-de-Souza 2018](https://pubmed.ncbi.nlm.nih.gov/29985438/) † | 🟨 4 | Spiny dendrite, no spikes | Particle-based stochastic AMPAR trafficking in a 3D spiny dendrite (MCell); no electrical activity |
 | 🟨 6 | [Smolen, Baxter & Byrne 2012](https://pubmed.ncbi.nlm.nih.gov/22876169/) † | 🟨 5 | Synapse only | PKMζ synthesis loop with lumped kinases and phosphatase; tagging and PRP synthesis simplified, as the authors state |
 | 🟨 6 | [Helfer & Shultz 2018](https://pubmed.ncbi.nlm.nih.gov/29813048/) † | 🟨 4 | Synapse only | Simple molecular reactions for PKMζ, its mRNA and GluA2 AMPARs; no neuron |
 | 🟨 6 | [Smolen, Baxter & Byrne 2020](https://pubmed.ncbi.nlm.nih.gov/33390922/) † | 🟨 4 | Synapse only | Simplified PKMζ and CaMKII feedback loops with tag variables; no neuron |
@@ -152,22 +152,22 @@ The levels rank how plasticity is produced, not the overall quality of a model: 
 | 🟨 4 | [Luboeinski & Tetzlaff 2021](https://doi.org/10.1038/s42003-021-01778-y) † | 🟨 6 | Point spiking (LIF) | Calcium rule with abstract tags and proteins in a LIF network |
 | 🟨 4 | [Lehr, Luboeinski & Tetzlaff 2022](https://pubmed.ncbi.nlm.nih.gov/36273097/) † | 🟨 6 | Point spiking (LIF) | Calcium rule with abstract tags and proteins in a LIF network, with neuromodulator gating |
 | 🟨 4 | [Kastellakis, Silva & Poirazi 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5149530/) † | 🟨 5 | Point spiking with dendritic subunits | Calcium-control rule sets tags; PRPs as alpha functions; point neurons with nonlinear dendritic subunits |
-| 🟩 3 | [Yeung et al. 2004](https://pubmed.ncbi.nlm.nih.gov/15466713/) | 🟨 4 | Point spiking (LIF) | Calcium-control rule; calcium from an NMDAR current with Mg²⁺ block, on an integrate-and-fire neuron; slow NMDAR insertion and removal sets the threshold |
-| 🟩 2 | [Tomé, Sadeh & Clopath 2022](https://pubmed.ncbi.nlm.nih.gov/35149680/) † | 🟥 10 | Point spiking (LIF) | Triplet STDP plus heterosynaptic and transmitter-induced terms, and a slow reference weight with two stable states |
-| 🟩 2 | [Zenke, Agnes & Gerstner 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4411307/) † | 🟧 8 | Point spiking (LIF) | Triplet STDP plus heterosynaptic and transmitter-induced terms, and a slow reference weight |
-| 🟩 2 | [Ziegler et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25609644/) † | 🟧 7 | Point spiking (adaptive LIF) | Triplet STDP drives a three-layer synapse of bistable abstract variables (weight, tag, scaffold); PRPs gated by a dopamine signal |
-| 🟩 2 | [Clopath et al. 2008](https://pubmed.ncbi.nlm.nih.gov/19112486/) | 🟨 6 | Point spiking | Voltage-based rule with abstract tag states and a protein variable |
-| 🟩 2 | [Barrett et al. 2009](https://pubmed.ncbi.nlm.nih.gov/19148264/) | 🟨 6 | Synapse only | Abstract synaptic states with transition rates; no neuron |
-| 🟩 2 | [Kastner et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27242410/) † | 🟨 6 | Point spiking (LIF) | Triplet STDP plus an abstract pool of stabilising entities |
-| 🟩 2 | [Iatropoulos, Gerstner & Brea 2025](https://pubmed.ncbi.nlm.nih.gov/41171850/) † | 🟨 6 | Binary neurons | Normative two-factor synapse with a consolidation variable, on binary units |
-| 🟩 2 | [Smolen, Baxter & Byrne 2018](https://pubmed.ncbi.nlm.nih.gov/30138630/) † | 🟨 4 | Synapse only | Discrete synaptic states with generic positive and negative regulator proteins and a proteasome term |
-| 🟦 1 | [Wei, Krishnan & Bazhenov 2016](https://pubmed.ncbi.nlm.nih.gov/27076422/) † | 🟨 6 | HH; two-compartment cortical cells | Pair STDP on AMPA conductances in a Hodgkin–Huxley thalamocortical network |
-| 🟦 1 | [Zenke, Hennequin & Gerstner 2013](https://pubmed.ncbi.nlm.nih.gov/24244138/) † | 🟨 5 | Point spiking (LIF) | Triplet STDP with metaplasticity or scaling terms on LIF neurons |
-| 🟦 1 | [Costa et al. 2015](https://pubmed.ncbi.nlm.nih.gov/26308579/) † | 🟨 5 | Point spiking | Pre- and postsynaptic STDP with a Tsodyks–Markram synapse |
-| 🟦 1 | [Hiratani & Fukai 2014](https://pubmed.ncbi.nlm.nih.gov/25007209/) † | 🟨 4 | Point spiking (LIF) | STDP on LIF neurons |
-| 🟦 1 | [Deger, Seeholzer & Gerstner 2018](https://pubmed.ncbi.nlm.nih.gov/29300903/) † | 🟨 4 | Point spiking (LIF, Poisson) | STDP with rewiring of synaptic contacts |
-| 🟦 0 | [Haga & Fukai 2018](https://doi.org/10.7554/eLife.34171) † | 🟨 6 | Rate neurons | Symmetric STDP-like rule on rate neurons |
-| 🟦 0 | [Fauth & van Rossum 2019](https://pubmed.ncbi.nlm.nih.gov/31074745/) † | 🟨 5 | Rate neurons | Hebbian rule with structural turnover on rate neurons |
+| 🟧 3 | [Yeung et al. 2004](https://pubmed.ncbi.nlm.nih.gov/15466713/) | 🟨 4 | Point spiking (LIF) | Calcium-control rule; calcium from an NMDAR current with Mg²⁺ block, on an integrate-and-fire neuron; slow NMDAR insertion and removal sets the threshold |
+| 🟧 2 | [Tomé, Sadeh & Clopath 2022](https://pubmed.ncbi.nlm.nih.gov/35149680/) † | 🟥 10 | Point spiking (LIF) | Triplet STDP plus heterosynaptic and transmitter-induced terms, and a slow reference weight with two stable states |
+| 🟧 2 | [Zenke, Agnes & Gerstner 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4411307/) † | 🟧 8 | Point spiking (LIF) | Triplet STDP plus heterosynaptic and transmitter-induced terms, and a slow reference weight |
+| 🟧 2 | [Ziegler et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25609644/) † | 🟧 7 | Point spiking (adaptive LIF) | Triplet STDP drives a three-layer synapse of bistable abstract variables (weight, tag, scaffold); PRPs gated by a dopamine signal |
+| 🟧 2 | [Clopath et al. 2008](https://pubmed.ncbi.nlm.nih.gov/19112486/) | 🟨 6 | Point spiking | Voltage-based rule with abstract tag states and a protein variable |
+| 🟧 2 | [Barrett et al. 2009](https://pubmed.ncbi.nlm.nih.gov/19148264/) | 🟨 6 | Synapse only | Abstract synaptic states with transition rates; no neuron |
+| 🟧 2 | [Kastner et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27242410/) † | 🟨 6 | Point spiking (LIF) | Triplet STDP plus an abstract pool of stabilising entities |
+| 🟧 2 | [Iatropoulos, Gerstner & Brea 2025](https://pubmed.ncbi.nlm.nih.gov/41171850/) † | 🟨 6 | Binary neurons | Normative two-factor synapse with a consolidation variable, on binary units |
+| 🟧 2 | [Smolen, Baxter & Byrne 2018](https://pubmed.ncbi.nlm.nih.gov/30138630/) † | 🟨 4 | Synapse only | Discrete synaptic states with generic positive and negative regulator proteins and a proteasome term |
+| 🟥 1 | [Wei, Krishnan & Bazhenov 2016](https://pubmed.ncbi.nlm.nih.gov/27076422/) † | 🟨 6 | HH; two-compartment cortical cells | Pair STDP on AMPA conductances in a Hodgkin–Huxley thalamocortical network |
+| 🟥 1 | [Zenke, Hennequin & Gerstner 2013](https://pubmed.ncbi.nlm.nih.gov/24244138/) † | 🟨 5 | Point spiking (LIF) | Triplet STDP with metaplasticity or scaling terms on LIF neurons |
+| 🟥 1 | [Costa et al. 2015](https://pubmed.ncbi.nlm.nih.gov/26308579/) † | 🟨 5 | Point spiking | Pre- and postsynaptic STDP with a Tsodyks–Markram synapse |
+| 🟥 1 | [Hiratani & Fukai 2014](https://pubmed.ncbi.nlm.nih.gov/25007209/) † | 🟨 4 | Point spiking (LIF) | STDP on LIF neurons |
+| 🟥 1 | [Deger, Seeholzer & Gerstner 2018](https://pubmed.ncbi.nlm.nih.gov/29300903/) † | 🟨 4 | Point spiking (LIF, Poisson) | STDP with rewiring of synaptic contacts |
+| 🟥 0 | [Haga & Fukai 2018](https://doi.org/10.7554/eLife.34171) † | 🟨 6 | Rate neurons | Symmetric STDP-like rule on rate neurons |
+| 🟥 0 | [Fauth & van Rossum 2019](https://pubmed.ncbi.nlm.nih.gov/31074745/) † | 🟨 5 | Rate neurons | Hebbian rule with structural turnover on rate neurons |
 
 Breadth falls as the level rises. Models at levels 0–2 cover up to 10 processes; models at levels 7–10 cover at most 6 ([Arslan 2026](https://pubmed.ncbi.nlm.nih.gov/42331308/)). The 8 models at level 6 or above are all single synapses or single neurons, with no network.
 
