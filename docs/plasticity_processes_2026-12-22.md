@@ -27,58 +27,28 @@ proposed in the model document only. **None** means it is not in the model.
 
 ## The whole chain
 
-All 23 processes, attached to the state they act on. Read down the middle for the chain, and across each row for
-what raises or lowers that state.
+All 23 processes, attached to the state they act on. Read down the arrows for the chain. In each box, ▲ lists
+the processes that raise that state and ▼ those that lower it.
 
 ```mermaid
 flowchart TB
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000,font-weight:bold
+    classDef state fill:#e6e6e6,stroke:#555,color:#000
+    classDef pr fill:#cfe0f3,stroke:#2c6aa0,color:#000
 
-    R["Release<br/>u, x, U"]:::state
-    S["Segment signal<br/>g_Ca / calcium c"]:::state
-    T["Tag T"]:::state
-    P["PRP pool P"]:::state
-    W["Stored weight<br/>w_cap / z"]:::state
-    H["Hippocampal<br/>dependence"]:::state
+    R["<b>Release</b> u, x, U<br/>▲ U1 neurotransmission · U2 facilitation<br/>▼ D1 depletion · D2 presynaptic GPCR · D4b eCB t-LTD"]:::state
+    S["<b>Segment signal</b> g_Ca / calcium c<br/>▲ U3 Ca²⁺ / kinase<br/>▼ D4a calcineurin / PP1 LTD · D10 threshold shift"]:::state
+    T["<b>Tag</b> T<br/>▲ U4 early LTP · U5 tagging<br/>▼ D8 GluA2 endocytosis · D5 depotentiation"]:::state
+    P["<b>PRP pool</b> P<br/>▲ U5 synthesis, opened by DA / 5-HT<br/>▼ D9 competition · D7 mGluR5 LTD · D14 proteasome"]:::state
+    W["<b>Stored weight</b> w_cap / z<br/>▲ U6 late LTP · U7 SWR replay<br/>▼ D3 SWR depression · D6 heterosynaptic · D11 sleep scaling<br/>D12 synaptic scaling · D13 pruning · D14 turnover"]:::state
+    H["<b>Hippocampal dependence</b><br/>▲ U8 system consolidation"]:::state
 
-    R --> S --> T --> W
+    R -->|drives| S -->|sets| T -->|captured into| W
     P -->|gates capture| W
-    W --> H
-
-    U1["U1 neurotransmission"]:::up --> R
-    U2["U2 STP facilitation"]:::up --> R
-    D1["D1 vesicle depletion"]:::down --> R
-    D2["D2 presynaptic GPCR"]:::down --> R
-    D4b["D4b eCB / CB1 t-LTD"]:::down --> R
-
-    U3["U3 Ca²⁺ / kinase"]:::up --> S
-    D4a["D4a calcineurin / PP1 LTD"]:::down --> S
-    D10["D10 GluN2A/2B threshold"]:::down --> S
-
-    U4["U4 AMPAR insertion, early LTP"]:::up --> T
-    U5["U5 tagging and capture"]:::up --> T
-    D8["D8 GluA2 endocytosis"]:::down --> T
-    D5["D5 PP1 depotentiation"]:::down --> T
-
-    D9["D9 PRP competition"]:::down --> P
-    D7["D7 mGluR5 local-translation LTD"]:::down --> P
-    D14a["D14 proteasome, PRP side"]:::down --> P
-
-    U6["U6 transcription, late LTP"]:::up --> W
-    U7["U7 SWR replay"]:::up --> W
-    D3["D3 SWR NMDAR depression"]:::down --> W
-    D6["D6 heterosynaptic depression"]:::down --> W
-    D11["D11 Homer1a sleep scaling"]:::down --> W
-    D12["D12 synaptic scaling"]:::down --> W
-    D13["D13 complement pruning"]:::down --> W
-    D14b["D14 protein turnover"]:::down --> W
-
-    U8["U8 system consolidation"]:::up --> H
+    W -->|over days to years| H
 ```
 
-D14 appears twice because it acts on both P and w_cap, as in Figure 2 of the model document.
+D14 appears twice because it acts on both P and w_cap, and U5 twice because it both sets the tag and opens
+synthesis, as in Figure 2 of the model document.
 
 ## Summary table
 
