@@ -1,475 +1,89 @@
-# The plasticity processes, one by one, with diagrams
+# The plasticity processes: one list, and which run in tinyCA3
 
 Dec 22, 2026 · Max Talanov
 
-This is a list of the 23 plasticity processes of the [upscaling and downscaling model](plasticity_up_down_model_2026-11-06.md):
-8 upscaling (U1–U8) and 15 downscaling (D1–D14, with D4 split into a and b). Each one gets a short diagram of
-what triggers it, what senses the trigger, what changes, and which state of the model it acts on. Each one also
-says where it stands in this repository and in [tinyCA3](https://github.com/max-talanov/tinyCA3).
+This page lists the 23 plasticity processes of the [upscaling and downscaling model](plasticity_up_down_model_2026-11-06.md):
+8 upscaling (U1–U8) and 15 downscaling (D1–D14, with D4 split into a and b). It marks the ones that
+[tinyCA3](https://github.com/max-talanov/tinyCA3) already implements. The numbering and timescales are those of
+the model document, which also has the mechanisms, equations and sources. The evidence for each process is in
+the [literature grades](plasticity_literature_grades_2026-12-07.md).
 
-Timescales, mechanisms, equations and sources are in the model document. The evidence for each process is in
-the [literature grades](plasticity_literature_grades_2026-12-07.md). This page only collects them, and it uses
-the same numbering throughout.
+## The processes overlap in time
 
-## How to read the diagrams
+![All 23 processes on one logarithmic time axis from 1 ms to 10 years, upscaling in hot colours and downscaling
+in cold colours. A filled green circle and a bold label mark the ten processes that run in tinyCA3: U1–U7, D1,
+D4a and D8. An open circle marks D3, which is coded on a tinyCA3 bench. The upscaling chain U1–U7 is covered
+from milliseconds to a day; of the downscaling processes only depletion (D1), calcium-driven LTD (D4a) and tag
+decay (D8) run, and none of the slow processes that lower a stored weight over hours to months
+does.](figures/plasticity_timescales_tinyCA3.png)
 
-Every diagram runs left to right: **trigger → sensor → effector → model state**.
+**Figure 1.** All upscaling and downscaling processes on one logarithmic time axis. This is Figure 1 of the
+model document, with the same spans, order and colours, plus a mark for each process in tinyCA3:
+- a filled circle and a bold label: running in tinyCA3;
+- an open circle: coded on a tinyCA3 test bench, but off in the main runs.
 
-- Red boxes raise a synapse (upscaling), blue boxes lower it (downscaling), and grey boxes are the model state
-  the process acts on.
-- A dashed arrow is a link the model document marks as a hypothesis, or one whose mechanism is unresolved.
-- The model states are the chain of Figure 2 of the model document: release (u, x, U), segment signal
-  (g_Ca, or calcium c in tinyCA3), tag T, PRP pool P, and stored weight w_cap (z in tinyCA3).
+Dotted tails mark recurring or extended effects, and the dashed line is the 6 h behavioural window. The bars are
+order-of-magnitude summaries, not fitted values. The figure is drawn by `make_fig_plasticity_overview.py`.
 
-Status words: **running** means the process is in the simulation and is used in results. **Bench** means it is
-coded and tested, but off in the main runs. **Planned** means it is in `docs/plan.md`. **Candidate** means it is
-proposed in the model document only. **None** means it is not in the model.
+No process stands alone in time. From about 10 ms to months, something raises a synapse while something else
+lowers it. tinyCA3 covers the upscaling chain from release to replay (U1–U7), which runs from milliseconds to
+about a day. On the downscaling side it covers only the three fastest or most local processes. Nothing slower
+than tag decay lowers a stored weight in tinyCA3.
 
-## The whole chain
+## The list
 
-All 23 processes, attached to the state they act on. Read down the arrows for the chain. In each box, ▲ lists
-the processes that raise that state and ▼ those that lower it.
+**Table 1.** The 23 processes, upscaling from fastest to slowest and downscaling by onset, as in Tables 1 and 2
+of the model document. The tinyCA3 column uses:
+- ✅ running in the main simulations;
+- 🔶 coded on a test bench, but off in the main runs;
+- — not in the model.
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
-flowchart TB
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
+The last column gives this repository's status, for comparison.
 
-    R["<b>Release</b> u, x, U<br/>▲ U1 neurotransmission · U2 facilitation<br/>▼ D1 depletion · D2 presynaptic GPCR · D4b eCB t-LTD"]:::state
-    S["<b>Segment signal</b> g_Ca / calcium c<br/>▲ U3 Ca²⁺ / kinase<br/>▼ D4a calcineurin / PP1 LTD · D10 threshold shift"]:::state
-    T["<b>Tag</b> T<br/>▲ U4 early LTP · U5 tagging<br/>▼ D8 GluA2 endocytosis · D5 depotentiation"]:::state
-    P["<b>PRP pool</b> P<br/>▲ U5 synthesis, opened by DA / 5-HT<br/>▼ D9 competition · D7 mGluR5 LTD · D14 proteasome"]:::state
-    W["<b>Stored weight</b> w_cap / z<br/>▲ U6 late LTP · U7 SWR replay<br/>▼ D3 SWR depression · D6 heterosynaptic · D11 sleep scaling<br/>D12 synaptic scaling · D13 pruning · D14 turnover"]:::state
-    H["<b>Hippocampal dependence</b><br/>▲ U8 system consolidation"]:::state
+| # | Process | Timescale | What it does | tinyCA3 | How tinyCA3 implements it | tinyHippo-bio-plasticity (CA1) |
+| --- | --- | --- | --- | :---: | --- | --- |
+| U1 | Neurotransmission | ms (AMPA) to 100s of ms (NMDA) | Receptor gating carries each synaptic event | ✅ | AMPA and NMDA on every synapse (P1 NMDA/AMPA 0.3) | Running: AMPA, GABA_A; NMDA planned |
+| U2 | Short-term facilitation | 10 ms–1 s | Each spike raises the release fraction u | ✅ | Tsodyks–Markram on every synapse | Running, verified (`TMSyn`) |
+| U3 | Ca²⁺ / kinase cascades | 1 s–5 min | Calcium decides whether a weight update happens | ✅ | Abstract calcium c, which jumps at pre- and postsynaptic spikes; potentiation above θ_p = 3. Not computed from the NMDA current | Planned, S4–S5 |
+| U4 | AMPAR trafficking, early LTP | 1–30 min; decays over 1–3 h | Receptors added without new protein, fading unless captured | ✅ | Early weight T̃ | Planned, S4 |
+| U5 | Synaptic tagging and capture | tag lasts under 3 h | A tag is captured if PRPs arrive before it decays | ✅ | Tag \|T̃\| > 0.2; one PRP pool per cell; DA and 5-HT open a synthesis window | Planned, S4 |
+| U6 | Transcription, late LTP | onset 30–60 min; stable by 4–8 h | The potentiated state stops decaying | ✅ | Captured weight z (τ_z = 60 min); weight W = 1 + T̃ + z | Planned, S4 |
+| U7 | SWR replay | ripple 40–100 ms; recurs for hours to days | Repeated reactivation drives capture | ✅ | SWR trigger cells start replay in the recurrent network | Planned, S4 (imposed input) |
+| U8 | System consolidation | days to years | Memory stops depending on the hippocampus | — | | None |
+| D1 | Vesicle-pool depletion | 10 ms–10 s | Each release uses up part of the pool | ✅ | Resources x in Tsodyks–Markram | Running, verified |
+| D3 | SWR-triggered NMDAR depression | ripple; effect lasts hours | Ripples depress inputs that are not replayed | 🔶 | `downscale.py`: after each event, scales down synapses whose presynaptic cell fired and postsynaptic cell did not | Candidate |
+| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | A1R, GABA_B, mGluR II/III lower release probability | — | (its 5-HT1A is Gi-coupled but postsynaptic, through GIRK) | A1R verified (`TMSynPI`), not in circuit |
+| D4a | NMDAR → calcineurin/PP1 LTD | induction s–min | Moderate calcium favours phosphatases: AMPARs removed | ✅ | Depression above θ_d = 1.2; a depressed tag can be captured (z → −0.5) | Candidate |
+| D4b | Endocannabinoid → CB1 t-LTD | induction s–min | Post-before-pre lowers release via retrograde CB1 | — | | Candidate (developmental) |
+| D5 | PP1 depotentiation | min–tens of min | LFS soon after induction resets the tag | — | | Candidate |
+| D6 | IP3R/calcineurin heterosynaptic depression | min–hours | Potentiation shrinks inactive neighbours | — | (calcium is per synapse and does not spread) | Candidate |
+| D7 | mGluR5 → local-translation LTD | min–1 day | Local Arc translation raises AMPAR endocytosis | — | | Deferred |
+| D9 | PRP competition | 30 min–8 h | Tagged inputs compete for a finite PRP pool | — | (one pool per cell, but capture does not consume it) | Not in the equations yet |
+| D10 | GluN2A/2B threshold shift | 30 min–days | Recent activity moves the LTD/LTP crossover | — | (θ_p and θ_d are fixed) | Candidate |
+| D11 | Homer1a–mGluR5 sleep scaling | hours, each sleep cycle | Sleep removes AMPARs, sparing large synapses | — | | Deferred |
+| D8 | Constitutive GluA2 endocytosis | under 3 h; weeks for old memory | Without capture, added AMPARs are removed | ✅ | Tag relaxation at rate k_rel | Planned, S4 |
+| D14 | Proteasome degradation and turnover | hours to weeks | Proteins holding a weight are replaced or degraded | — | (z never decays) | Candidate |
+| D12 | CaMKIV/TNFα synaptic scaling | hours to days | Firing-rate homeostasis scales all weights | — | | Candidate |
+| D13 | Complement pruning, Rac1/cofilin | days to months | Weak synapses are removed | — | | Deferred |
 
-    R -->|drives| S -->|sets| T -->|captured into| W
-    P -->|gates capture| W
-    W -->|over days to years| H
-```
-
-D14 appears twice because it acts on both P and w_cap, and U5 twice because it both sets the tag and opens
-synthesis, as in Figure 2 of the model document.
-
-## Summary table
-
-**Table 1.** The 23 processes, their timescale and the state they act on, with their status here and in
-tinyCA3. Order is as in Tables 1 and 2 of the model document: upscaling from fastest to slowest, downscaling
-by onset.
-
-| # | Process | Timescale | Acts on | tinyHippo-bio-plasticity (CA1) | tinyCA3 |
-| --- | --- | --- | --- | --- | --- |
-| U1 | Neurotransmission | ms (AMPA) to 100s of ms (NMDA) | release → conductance | Running: AMPA, GABA_A; NMDA planned | Running: AMPA + NMDA |
-| U2 | Short-term facilitation | 10 ms–1 s | release, u | Running, verified (`TMSyn`) | Running (Tsodyks–Markram on every synapse) |
-| U3 | Ca²⁺ / kinase cascades | 1 s–5 min | segment signal | Planned, S4–S5 | Running: abstract calcium c, potentiation threshold θ_p |
-| U4 | AMPAR trafficking, early LTP | 1–30 min, decays over 1–3 h | tag / early weight | Planned, S4 | Running: early weight T̃ |
-| U5 | Synaptic tagging and capture | tag under 3 h | tag, PRP pool | Planned, S4 | Running: tag \|T̃\| > 0.2, PRP pool per cell, DA/5-HT gate |
-| U6 | Transcription, late LTP | onset 30–60 min, stable by 4–8 h | stored weight | Planned, S4 | Running: captured weight z |
-| U7 | SWR replay | ripple 40–100 ms; recurs for hours | stored weight, via tags | Planned, S4 (imposed input) | Running: SWR trigger cells start the replay |
-| U8 | System consolidation | days to years | hippocampal dependence | None | None |
-| D1 | Vesicle-pool depletion | 10 ms–10 s | release, x | Running, verified | Running |
-| D3 | SWR-triggered NMDAR depression | ripple; lasts hours | stored weight of non-replayed inputs | Candidate | Bench (`downscale.py`, Norimoto rule) |
-| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | release, U | A1R verified (`TMSynPI`), not in circuit | None |
-| D4a | NMDAR → calcineurin/PP1 LTD | induction s–min | segment signal (sign) | Candidate | Running: depression threshold θ_d; LTD can be captured |
-| D4b | Endocannabinoid → CB1 t-LTD | induction s–min | release, U | Candidate (developmental) | None |
-| D5 | PP1 depotentiation | min–tens of min | tag | Candidate | None |
-| D6 | IP3R/calcineurin heterosynaptic depression | min–hours | stored weight of inactive neighbours | Candidate | None |
-| D7 | mGluR5 → local-translation LTD | min–1 day | PRP machinery | Deferred | None |
-| D9 | PRP competition | 30 min–8 h | PRP pool | Not in the equations yet | None: one pool per cell, but capture does not consume it |
-| D10 | GluN2A/2B threshold shift | 30 min–days | segment signal, θ_p | Candidate | None: thresholds fixed |
-| D11 | Homer1a–mGluR5 sleep scaling | hours, each sleep cycle | stored weight | Deferred | None (the bench scaling factor s could carry it) |
-| D8 | Constitutive GluA2 endocytosis | under 3 h; weeks for old memory | tag | Planned, S4 | Running: tag decay, k_rel |
-| D14 | Proteasome degradation and turnover | hours to weeks | PRP pool, stored weight | Candidate | None: z does not decay |
-| D12 | CaMKIV/TNFα synaptic scaling | hours to days | stored weight, multiplicative | Candidate | None |
-| D13 | Complement pruning, Rac1/cofilin | days to months | whole synapse | Deferred | None |
-
-Counted per model: this repository runs **4** (U1, U2, D1, D2 as a verified mechanism) and plans 9. tinyCA3
-runs **10** (U1–U7, D1, D4a, D8), with D3 on a bench. These are the counts of the
+**Counts.** tinyCA3 runs **10 of the 23** processes (U1–U7, D1, D4a, D8) and has 1 more on a bench (D3). This
+repository runs 4 (U1, U2, D1, and D2 as a verified mechanism) and plans 9. These are the counts of the
 [model comparison](plasticity_model_comparison_2026-12-17.md).
-
-## Upscaling
-
-### U1 Neurotransmission
-
-Every synaptic event opens receptor channels. AMPA carries the fast current. NMDA adds a slow one that needs
-depolarization to lift its Mg²⁺ block, and it is the main calcium entry that later steps read.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["presynaptic spike"]:::up --> B["glutamate release"]:::up --> C["AMPAR and NMDAR open<br/>NMDA needs depolarization"]:::up --> D["synaptic conductance<br/>Δg = w · A_n"]:::state
-```
-
-- **Here:** AMPA and GABA_A run; NMDA with Mg²⁺ block is planned for S4.
-- **tinyCA3:** AMPA and NMDA on every synapse (P1 NMDA/AMPA ratio 0.3).
-
-### U2 Short-term facilitation
-
-Residual presynaptic calcium raises the fraction u of resources that each spike releases, for tens to hundreds
-of milliseconds.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["spike train"]:::up --> B["residual presynaptic Ca²⁺"]:::up --> C["release fraction u rises<br/>decays with τ_fac"]:::up --> D["release A_n = u · x"]:::state
-```
-
-- **Here:** `TMSyn`, verified against the closed form.
-- **tinyCA3:** Tsodyks–Markram on every synapse.
-
-### U3 Ca²⁺ / kinase cascades
-
-Calcium in the dendritic segment decides whether a weight update happens. High calcium drives the kinases
-(CaMKII) that set potentiation.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["coincident pre and post activity"]:::up --> B["NMDAR / VGCC Ca²⁺<br/>in the segment"]:::up --> C["CaMKII and other kinases<br/>above θ_p"]:::up --> D["segment signal<br/>g_Ca(V_seg) / calcium c"]:::state
-```
-
-- **Here:** lumped into g_Ca(V_seg) with no explicit kinase; planned for S4–S5.
-- **tinyCA3:** an abstract calcium c that jumps by c_pre at each presynaptic spike and by c_post at each
-  postsynaptic spike (Luboeinski & Tetzlaff 2021). Potentiation runs while c > θ_p = 3. It is not computed from
-  the NMDA current.
-
-### U4 AMPAR trafficking, early LTP
-
-Kinase activity inserts AMPARs into the synapse. This needs no new protein, and it fades within hours unless it
-is captured.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["segment signal above θ_p"]:::up --> B["CaMKII phosphorylates<br/>GluA1, TARPs"]:::up --> C["AMPARs inserted<br/>no protein synthesis"]:::up --> D["early weight / tag T"]:::state
-```
-
-- **Here:** carried by the tag T in the plan; S4.
-- **tinyCA3:** the early weight T̃, which rises while c > θ_p and relaxes back with k_rel.
-
-### U5 Synaptic tagging and capture
-
-Induction leaves a local tag. The tag is kept only if plasticity-related proteins (PRPs) arrive before it
-decays. A strong input, or a neuromodulator, can supply the PRPs for a weak input's tag.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["induction"]:::up --> B["tag set<br/>|T| above θ_tag"]:::state
-    M["strong input or<br/>DA (D1/D5), 5-HT (5-HT7)"]:::up --> G["cAMP / PKA<br/>synthesis trigger G"]:::up --> P["PRP pool P"]:::state
-    B --> C["capture<br/>tag and PRPs together"]:::up
-    P --> C
-    C --> W["stored weight"]:::state
-```
-
-- **Here:** `SegTag` with T, P and h(P); planned for S4.
-- **tinyCA3:** a tag is |T̃| > 0.2. There is one PRP pool per pyramidal cell, and it is made only while the summed
-  tag of the cell's synapses exceeds θ_pro = θ0 / (G + 0.001). The synthesis trigger G is opened by DA or 5-HT
-  (κ = 1.0 each) and outlasts the modulator. DA and 5-HT reach either their own pattern's cells or, by volume
-  transmission, every cell.
-
-### U6 Transcription, late LTP
-
-With PRPs present, the potentiated state stops decaying. In slices it is stable by 4–8 hours.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["PRPs reach a tagged synapse"]:::up --> B["structural change<br/>new receptors and scaffold"]:::up --> C["weight no longer decays<br/>stable by 4–8 h"]:::up --> D["stored weight<br/>w_cap / z"]:::state
-```
-
-- **Here:** w_cap; S4.
-- **tinyCA3:** the captured weight z, with τ_z = 60 min. Readout is W = 1 + T̃ + z. z moves toward +1 for a
-  potentiated tag, and toward −0.5 for a depressed one.
-
-### U7 SWR replay
-
-Sharp-wave ripples reactivate the cells of recent experience. Each reactivation can drive tags and capture
-again.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["offline state<br/>sleep, quiet rest"]:::up --> B["sharp wave<br/>CA3 population burst"]:::up --> C["replayed cells co-fire<br/>40–100 ms"]:::up --> D["tags refreshed<br/>capture repeated"]:::state
-```
-
-- **Here:** an imposed sharp-wave-like input, not emergent; S4.
-- **tinyCA3:** SWR trigger cells start each event in the recurrent network. Replay acts on tags through the
-  same calcium rule. Captured patterns are replayed about 2.2× as often as chance (tinyCA3 report of
-  2026-12-19).
-
-### U8 System consolidation
-
-Over days to years, a memory stops depending on the hippocampus. This is loss of dependence, not proof that
-the trace has moved.
-
-```mermaid
-flowchart LR
-    classDef up fill:#f6d0c4,stroke:#c0392b,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["repeated replay<br/>days to weeks"]:::up --> B["hippocampo-cortical<br/>coordination"]:::up -.-> C["cortical traces strengthen"]:::up --> D["hippocampal dependence falls"]:::state
-```
-
-- **Here and in tinyCA3:** out of scope.
-
-## Downscaling
-
-### D1 Vesicle-pool depletion
-
-Each release uses part of the readily releasable pool, so later responses in a train shrink until it recovers.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["spike train"]:::down --> B["VGCC Ca²⁺, release"]:::down --> C["readily releasable pool<br/>depleted, recovers with τ_rec"]:::down --> D["available resources x"]:::state
-```
-
-- **Here:** x in `TMSyn`, verified, in the circuit.
-- **tinyCA3:** x on every synapse.
-
-### D3 SWR-triggered NMDAR depression
-
-Ripples trigger NMDAR-dependent depression of inputs, and silencing ripples prevents the overnight fall of net
-weight (Norimoto 2018). Whether replay content decides which inputs are depressed is our hypothesis.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["SWR"]:::down --> B["NMDAR activation<br/>in non-replayed input"]:::down -.-> C["AMPAR weakening<br/>effector unresolved"]:::down --> D["stored weight of<br/>non-replayed inputs"]:::state
-```
-
-- **Here:** candidate.
-- **tinyCA3:** bench. `downscale.py` scales a synapse down toward a floor s_min after each event where its
-  presynaptic cell fired and its postsynaptic cell did not. It multiplies transmission as W_eff = s · W, and it
-  is off in the main runs.
-
-### D2 Presynaptic GPCR inhibition
-
-A1R, GABA_B and group II/III mGluRs lower release probability, tonically and after activity.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["adenosine, GABA,<br/>glutamate spillover"]:::down --> B["A1R, GABA_B,<br/>group II/III mGluR"]:::down --> C["Gi/o inhibits VGCCs<br/>and release machinery"]:::down --> D["release probability U_eff"]:::state
-```
-
-- **Here:** A1R verified in `TMSynPI` (tonic plus phasic, Mitchell 1993), not yet in the circuit.
-- **tinyCA3:** none. Its 5-HT1A receptor is Gi-coupled too, but it acts postsynaptically through GIRK
-  channels, not on release.
-
-### D4a NMDAR → calcineurin/PP1 LTD
-
-Moderate, prolonged calcium favours phosphatases over kinases, and AMPARs are removed. The same calcium signal
-can mean potentiation or depression, depending on its level.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["1–3 Hz input"]:::down --> B["moderate NMDAR Ca²⁺<br/>θ_d ≤ Ca < θ_p"]:::down --> C["calcineurin frees PP1<br/>GluA1 dephosphorylated<br/>AMPAR endocytosis"]:::down --> D["segment signal sets<br/>the sign: depression"]:::state
-```
-
-- **Here:** candidate, as the two-threshold rule (Eq. 8 of the model document).
-- **tinyCA3:** running. Depression acts while c > θ_d = 1.2. A depressed tag (T̃ < −0.2) can be captured too,
-  with z moving toward −0.5, which is a late LTD.
-
-### D4b Endocannabinoid → CB1 t-LTD
-
-When a postsynaptic spike precedes a presynaptic one, the postsynaptic cell releases endocannabinoid, which
-lowers release through presynaptic CB1. It is lost in adult CA3→CA1.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["post before pre"]:::down --> B["post mGluR, Ca²⁺<br/>eCB synthesis"]:::down --> C["retrograde CB1<br/>with presynaptic NMDAR"]:::down --> D["release U lowered"]:::state
-```
-
-- **Here:** candidate, and developmental: the model document lists it as open.
-- **tinyCA3:** none.
-
-### D5 PP1 depotentiation
-
-Low-frequency stimulation soon after induction reverses recent LTP, and it can remove the tag itself. The
-window runs from under 3 to over 20 minutes, depending on protocol.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["LFS shortly<br/>after induction"]:::down --> B["NMDAR Ca²⁺ and A1R"]:::down --> C["PP1 reverses<br/>phosphorylation"]:::down --> D["tag reset<br/>T → ρ T"]:::state
-```
-
-- **Here:** candidate, as a second falsification arm for capture.
-- **tinyCA3:** none.
-
-### D6 IP3R/calcineurin heterosynaptic depression
-
-Potentiating several spines on a dendrite shrinks nearby unstimulated ones. Blocking calcineurin, IP3Rs or
-group I mGluRs stops the shrinkage but not the potentiation.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["neighbours potentiated"]:::down --> B["group I mGluR,<br/>IP3R Ca²⁺ release"]:::down --> C["calcineurin<br/>inactive spines shrink"]:::down --> D["weight of inactive<br/>synapses on the segment"]:::state
-```
-
-- **Here:** candidate (Eq. 13 of the model document).
-- **tinyCA3:** none. Its calcium is per synapse and does not spread to neighbours.
-
-### D7 mGluR5 → local-translation LTD
-
-Group I mGluR activation starts local dendritic translation of Arc and other proteins, which raises AMPAR
-endocytosis for a long time. That it competes with capture for the same machinery is our hypothesis.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["group I mGluR activation"]:::down --> B["local translation<br/>Arc, STEP, MAP1B"]:::down --> C["AMPAR endocytosis"]:::down
-    B -.-> D["PRP / translation machinery"]:::state
-```
-
-- **Here:** deferred: no equation until its sign and its tag are decided.
-- **tinyCA3:** none.
-
-### D9 PRP competition
-
-When synthesis is limited, new late LTP on one pathway is made at the expense of maintaining earlier LTP on
-another. There is no sensor, only a finite pool.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["many tagged synapses"]:::down --> B["finite synthesis"]:::down --> C["capture consumes PRPs<br/>−γ Σ k_cap h(P) T_j"]:::down --> D["PRP pool P shared<br/>within a compartment"]:::state
-```
-
-- **Here:** not in the equations yet (Eq. 11 of the model document is the proposed form).
-- **tinyCA3:** none. There is one pool per cell, but capture does not consume it, so tagged synapses do not
-  compete.
-
-### D10 GluN2A/2B threshold shift
-
-The crossover between depression and potentiation moves with recent activity: the BCM sliding threshold. NMDAR
-subunit composition is one possible substrate.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["high recent activity"]:::down --> B["GluN2A/2B ratio rises"]:::down -.-> C["θ_p raised<br/>depression favoured"]:::down --> D["segment signal threshold"]:::state
-```
-
-- **Here:** candidate (Eq. 9).
-- **tinyCA3:** none. θ_p and θ_d are fixed.
-
-### D11 Homer1a–mGluR5 sleep scaling
-
-During sleep, Homer1a and group I mGluR signalling remove and dephosphorylate AMPARs. Large synapses are
-spared, so the scaling is not uniform.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["sleep need<br/>noradrenaline falls, adenosine"]:::down --> B["Homer1a expressed"]:::down --> C["mGluR5 signalling<br/>GluA1 dephosphorylated"]:::down --> D["stored weight,<br/>one step per sleep cycle"]:::state
-```
-
-- **Here:** deferred (Eq. 14).
-- **tinyCA3:** none. The bench scaling factor s of D3 could carry a global step, but there is no rule for it.
-
-### D8 Constitutive GluA2 endocytosis
-
-With no sensor at all, AMPARs added in early LTP are removed again unless capture keeps them. Over weeks the
-same removal also erodes established memories.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["no capture"]:::down --> B["constitutive<br/>GluA2 endocytosis"]:::down --> C["inserted AMPARs removed"]:::down --> D["tag decays<br/>−T / τ_tag"]:::state
-```
-
-- **Here:** planned, as τ_tag in S4. Its slower action on captured weight is not in the plan.
-- **tinyCA3:** running, as the relaxation of T̃ at rate k_rel.
-
-### D14 Ubiquitin–proteasome degradation and protein turnover
-
-Two parts. Basal turnover replaces the proteins that hold a weight within days to weeks, so a weight outlasts
-its molecules only if something rebuilds it. Activity-driven degradation remodels the PSD and is needed for late
-LTP.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["NMDAR Ca²⁺ or<br/>sustained activity"]:::down --> B["E3 ligases, e.g. Mdm2<br/>ubiquitinate PSD proteins"]:::down --> C["proteasome"]:::down
-    C --> D["PSD composition"]:::state
-    C -.-> E["constraint R on capture<br/>(hypothesis, Eq. 17)"]:::state
-    F["basal turnover<br/>no sensor"]:::down --> G["captured weight decays<br/>−w_cap / τ_turn"]:::state
-```
-
-- **Here:** candidate (Eqs. 16 and 17). The LTD evidence conflicts.
-- **tinyCA3:** none. z never decays, so the model assumes perfect maintenance.
-
-### D12 CaMKIV/TNFα synaptic scaling
-
-Sustained changes in firing scale all of a neuron's excitatory synapses together, preserving their relative
-sizes.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["firing rate r<br/>above target r*"]:::down --> B["somatic Ca²⁺ → CaMKIV<br/>glial TNFα"]:::down --> C["multiplicative<br/>AMPAR change"]:::down --> D["every weight<br/>of the cell"]:::state
-```
-
-- **Here:** candidate (Eq. 15). It needs a stated compression factor for any short run.
-- **tinyCA3:** none.
-
-### D13 Complement pruning and Rac1/cofilin forgetting
-
-Over long periods, weak synapses are tagged by complement and removed by microglia, and actin disassembly
-erases structure.
-
-```mermaid
-flowchart LR
-    classDef down fill:#cfe0f3,stroke:#2c6aa0,color:#000
-    classDef state fill:#e6e6e6,stroke:#555,color:#000
-    A["weak, uncaptured synapse"]:::down --> B["C1q / C3 deposited"]:::down --> C["microglial CR3<br/>engulfment"]:::down --> D["synapse removed"]:::state
-    E["Rac1 → cofilin"]:::down --> F["actin disassembly"]:::down --> D
-```
-
-- **Here:** deferred: it ends a trace's life, far beyond any planned run.
-- **tinyCA3:** none.
 
 ## What the list shows
 
-- **Both models cover the fast end and the capture chain, and neither covers the slow downscaling.** Of the 15
-  downscaling processes, tinyCA3 runs 3 (D1, D4a, D8) and this repository runs or has verified 2 (D1, D2). The
-  processes that lower a stored weight (D3, D6, D11–D14) exist only as candidates or as the tinyCA3 bench.
-- **Nothing bounds or erodes a captured weight in either model.** z in tinyCA3 saturates at +1 through its
-  capture equation, but never decays (D14), never competes (D9) and is never scaled (D11, D12).
-- **The next process in each model follows from this.** For tinyCA3 it is D3 on its existing bench or D6,
-  which the comparison report names as what Li 2016 has and tinyCA3 lacks. For this repository it is S4, which
-  brings in U3–U7 and D8 together.
+- **tinyCA3 covers the upscaling chain, not the slow downscaling.** It runs 7 of 8 upscaling processes but 3 of
+  15 downscaling ones, and those three act within hours (D1, D4a, D8).
+- **Nothing bounds or erodes a captured weight.** In tinyCA3, z saturates at +1 through its capture equation,
+  but it never decays (D14), never competes for PRPs (D9) and is never scaled (D11, D12).
+- **The next downscaling process for tinyCA3** is D3, which is already on its bench, or D6, the heterosynaptic
+  change that the comparison report names as the one Li 2016 has and tinyCA3 lacks.
 
 ## Sources
 
-Processes, timescales and equations: [plasticity_up_down_model_2026-11-06.md](plasticity_up_down_model_2026-11-06.md).
-Process counts: [plasticity_model_comparison_2026-12-17.md](plasticity_model_comparison_2026-12-17.md). tinyCA3
-mechanisms: `neuron/TMExp2SynNMDA_STC.mod`, `stc.py` and `downscale.py` in
-[max-talanov/tinyCA3](https://github.com/max-talanov/tinyCA3), read on 22 December 2026. The diagrams are
-schematic summaries of those documents and add no new claims about mechanism; dashed arrows mark links the
-model document gives as hypotheses or as unresolved.
+- **Processes, timescales and equations:** [plasticity_up_down_model_2026-11-06.md](plasticity_up_down_model_2026-11-06.md).
+- **Process counts:** [plasticity_model_comparison_2026-12-17.md](plasticity_model_comparison_2026-12-17.md).
+- **tinyCA3 status:** read from its code on 22 December 2026, in
+  [max-talanov/tinyCA3](https://github.com/max-talanov/tinyCA3): `neuron/TMExp2SynNMDA_STC.mod` (calcium, tag,
+  capture), `stc.py` (PRP pool and neuromodulator gate) and `downscale.py` (the D3 bench).
+- **The marked sets** are `TINYCA3_RUNNING` and `TINYCA3_BENCH` in `make_fig_plasticity_overview.py`.
