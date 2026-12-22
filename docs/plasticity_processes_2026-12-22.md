@@ -31,9 +31,9 @@ All 23 processes, attached to the state they act on. Read down the arrows for th
 the processes that raise that state and ▼ those that lower it.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
 flowchart TB
     classDef state fill:#e6e6e6,stroke:#555,color:#000
-    classDef pr fill:#cfe0f3,stroke:#2c6aa0,color:#000
 
     R["<b>Release</b> u, x, U<br/>▲ U1 neurotransmission · U2 facilitation<br/>▼ D1 depletion · D2 presynaptic GPCR · D4b eCB t-LTD"]:::state
     S["<b>Segment signal</b> g_Ca / calcium c<br/>▲ U3 Ca²⁺ / kinase<br/>▼ D4a calcineurin / PP1 LTD · D10 threshold shift"]:::state
