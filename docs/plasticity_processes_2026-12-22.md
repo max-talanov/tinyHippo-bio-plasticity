@@ -52,11 +52,11 @@ The last column gives this repository's status, for comparison.
 | U8 | System consolidation | days to years | Memory stops depending on the hippocampus | — | | None |
 | D1 | Vesicle-pool depletion | 10 ms–10 s | Each release uses up part of the pool | ✅ | Resources x in Tsodyks–Markram | Running, verified |
 | D3 | SWR-triggered NMDAR depression | ripple; effect lasts hours | Ripples depress inputs that are not replayed | ✅ | `downscale.py`, on in the main runs since 2026-12-23: after each replay event, a synapse whose presynaptic cell fired and postsynaptic cell did not has its scale pulled toward 0.75 by 0.2·f(W) per spike, where f falls to 0 at W ≥ 1.5, so captured synapses are spared. Control synapses lose ~17% by 8 h, captured ones nothing ([report](https://github.com/max-talanov/tinyCA3/blob/main/reports/DOWNSCALING_D2_D3_D5_D6_2026-12-23.md)) | Candidate |
-| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | A1R, GABA_B, mGluR II/III lower release probability | ○ | `--a1r 0.15`: tonic A1R, release probability U of the recurrent synapses × 0.85, normalised to the original U (a first version left the response unchanged; fixed 24 December, rerun in progress) | A1R verified (`TMSynPI`), not in circuit |
+| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | A1R, GABA_B, mGluR II/III lower release probability | ○ | `--a1r 0.15`: tonic A1R, release probability U of the recurrent synapses × 0.85, normalised to the original U. Weaker replay (62 instead of 108 stored-pattern replays); captured weights end 2–3% higher, controls unchanged. Acts only through firing: c_pre does not depend on release | A1R verified (`TMSynPI`), not in circuit |
 | D4a | NMDAR → calcineurin/PP1 LTD | induction s–min | Moderate calcium favours phosphatases: AMPARs removed | ✅ | Depression above θ_d = 1.2; a depressed tag can be captured (z → −0.5) | Candidate |
 | D4b | Endocannabinoid → CB1 t-LTD | induction s–min | Post-before-pre lowers release via retrograde CB1 | — | | Candidate (developmental) |
 | D5 | PP1 depotentiation | min–tens of min | LFS soon after induction resets the tag | ○ | `--lfs --d5` (`depression.py`): 1 Hz × 30 pulses onto the X cells 5 min after encoding reset every tag set ≤ 15 min before on their synapses. The X memory is erased (W 1.53 → 1.00) | Candidate |
-| D6 | IP3R/calcineurin heterosynaptic depression | min–hours | Potentiation shrinks inactive neighbours | ○ | `--d6 0.5` (`depression.py`): per episode, a cell with ≥ 2 potentiated inputs lowers its silent inputs' tags by 0.5 × the summed potentiation, shared. Captured weights −5 to −13% | Candidate |
+| D6 | IP3R/calcineurin heterosynaptic depression | min–hours | Potentiation shrinks inactive neighbours | ○ | `--d6 0.5` (`depression.py`): per episode, a cell with ≥ 2 potentiated inputs lowers its silent inputs' tags by 0.5 × the summed potentiation, shared. Captured weights −5 to −13% at η 0.5, −2.5 to −5% at η 0.25 | Candidate |
 | D7 | mGluR5 → local-translation LTD | min–1 day | Local Arc translation raises AMPAR endocytosis | — | | Deferred |
 | D9 | PRP competition | 30 min–8 h | Tagged inputs compete for a finite PRP pool | — | (one pool per cell, but capture does not consume it) | Not in the equations yet |
 | D10 | GluN2A/2B threshold shift | 30 min–days | Recent activity moves the LTD/LTP crossover | — | (θ_p and θ_d are fixed) | Candidate |
@@ -80,7 +80,7 @@ by default, which would make 14.
   can erase a fresh memory, but only within ~15 min of encoding.
 - **The four fast downscaling processes compared** (23 December, [report](https://github.com/max-talanov/tinyCA3/blob/main/reports/DOWNSCALING_D2_D3_D5_D6_2026-12-23.md)): selective D3 widens the
   gap between captured and uncaptured weights (0.53 → 0.71), D5 erases the stimulated memory, D6 trims captured
-  weights by 5–13%, and D2 barely shows.
+  weights by 5–13% (half that at η 0.25), and D2, once fixed, weakens replay and slightly raises them.
 
 ## Sources
 
