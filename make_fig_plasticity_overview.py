@@ -7,7 +7,7 @@
 2. docs/figures/plasticity_combination_chain.png (Figure 2): the chain of model states with the processes that raise
    (left) or lower (right) each one.
 3. docs/figures/plasticity_timescales_tinyCA3.png: Figure 1 with the processes that run in tinyCA3 marked (filled
-   circle, bold label) and the one coded on a tinyCA3 bench marked with an open circle; see
+   circle, bold label) and any coded only on a tinyCA3 bench marked with an open circle (none since 2026-12-23); see
    docs/plasticity_processes_2026-12-22.md. The sets are TINYCA3_RUNNING and TINYCA3_BENCH below.
 Both were first drawn by hand; this script redraws them so they can be regenerated. No data, no seeds.
 Usage: python make_fig_plasticity_overview.py
@@ -46,8 +46,8 @@ UP_ROWS = [(f"{k} {UP_LABELS[k]}", *UP_SPANS[k], UP_COLOURS[k]) for k in UP_ORDE
 DOWN_ROWS = [(f"{k} {DOWN_LABELS[k]}", *DOWN_SPANS[k], DOWN_COLOURS[k]) for k in DOWN_ORDER]
 # Processes in tinyCA3 (github.com/max-talanov/tinyCA3), read from its code on 2026-12-22: running in the main
 # simulations, and coded on a test bench but off in the main runs. Same counts as plasticity_model_comparison_2026-12-17.md.
-TINYCA3_RUNNING = {"U1", "U2", "U3", "U4", "U5", "U6", "U7", "D1", "D4a", "D8"}
-TINYCA3_BENCH = {"D3"}
+TINYCA3_RUNNING = {"U1", "U2", "U3", "U4", "U5", "U6", "U7", "D1", "D3", "D4a", "D8"}   # D3 on since 2026-12-23
+TINYCA3_BENCH = set()
 MARK = "#2E8B57"
 TICKS = [(MS, "1 ms"), (S, "1 s"), (MIN, "1 min"), (H, "1 h"), (D, "1 d"), (MO, "1 mo"), (YR, "1 yr"),
          (10 * YR, "10 yr")]
@@ -93,8 +93,9 @@ def timescales(out="docs/figures/plasticity_timescales_all.png", running=None, b
     if marked:
         ax.scatter([50], [y_bottom + 64], s=150, color=MARK, zorder=3)
         text(ax, 64, y_bottom + 64, f"running in tinyCA3 ({len(running)})", 19)
-        ax.scatter([340], [y_bottom + 64], s=150, facecolor="white", edgecolor=MARK, linewidth=2, zorder=3)
-        text(ax, 354, y_bottom + 64, f"coded on a tinyCA3 bench, off in the main runs ({len(bench)})", 19)
+        if bench:
+            ax.scatter([340], [y_bottom + 64], s=150, facecolor="white", edgecolor=MARK, linewidth=2, zorder=3)
+            text(ax, 354, y_bottom + 64, f"coded on a tinyCA3 bench, off in the main runs ({len(bench)})", 19)
 
     y = top - row * 0.55
     for title, rows, key in (("Upscaling", UP_ROWS, hot(3)[1]), ("Downscaling", DOWN_ROWS, cold(3)[1])):
