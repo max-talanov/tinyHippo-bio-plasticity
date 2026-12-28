@@ -12,16 +12,16 @@ the [literature grades](plasticity_literature_grades_2026-12-07.md).
 
 ![All 23 processes on one logarithmic time axis from 1 ms to 10 years, upscaling in hot colours and downscaling
 in cold colours. A bold label marks the fourteen processes implemented in tinyCA3; a filled green circle marks the
-eleven that are on in its main runs: U1–U7, D1, D3, D4a and D8. The upscaling chain U1–U7 is covered from milliseconds to a day; of the downscaling processes
-depletion (D1), ripple-triggered depression (D3), calcium-driven LTD (D4a) and tag decay (D8) run, and none of the
-slow processes that lower a stored weight over days to months does. An open circle marks D2, D5 and D6, implemented in
+twelve that are on in its main runs: U1–U7, D1, D2, D3, D4a and D8. The upscaling chain U1–U7 is covered from milliseconds to a day; of the downscaling processes
+depletion (D1), presynaptic A1R inhibition (D2), ripple-triggered depression (D3), calcium-driven LTD (D4a) and tag decay (D8) run, and none of the
+slow processes that lower a stored weight over days to months does. An open circle marks D5 and D6, implemented in
 tinyCA3 and tested in 5-seed runs but off by default.](figures/plasticity_timescales_tinyCA3.png)
 
 **Figure 1.** All upscaling and downscaling processes on one logarithmic time axis. This is Figure 1 of the
 model document, with the same spans, order and colours, plus a bold label for each process implemented in tinyCA3, with a filled circle when it is on in the
 main runs and an open circle when it is an option, off by default. D3 is marked since 2026-12-23,
 when it was switched on in the main runs; the same day it was made selective, and D2, D5 and D6 were added as
-options (open circles).
+options (open circles). D2 is on in the main runs since 2026-12-28.
 
 Dotted tails mark recurring or extended effects, and the dashed line is the 6 h behavioural window. The bars are
 order-of-magnitude summaries, not fitted values. The figure is drawn by `make_fig_plasticity_overview.py`.
@@ -36,8 +36,8 @@ depression, calcium-driven LTD and tag decay. Nothing that acts over days lowers
 **Table 1.** The 23 processes, upscaling from fastest to slowest and downscaling by onset, as in Tables 1 and 2
 of the model document. Two columns give tinyCA3's status:
 - **Implemented in tinyCA3:** ✅ coded and tested in tinyCA3 (14 processes), — not in the model;
-- **On in main runs:** "on" runs in every main simulation (11); "off (option)" is coded, tested in 5-seed runs
-  and switched on by a flag (D2, D5, D6).
+- **On in main runs:** "on" runs in every main simulation (12); "off (option)" is coded, tested in 5-seed runs
+  and switched on by a flag (D5, D6).
 
 The last column gives this repository's status, for comparison.
 
@@ -53,7 +53,7 @@ The last column gives this repository's status, for comparison.
 | U8 | System consolidation | days to years | Memory stops depending on the hippocampus | — |  | | None |
 | D1 | Vesicle-pool depletion | 10 ms–10 s | Each release uses up part of the pool | ✅ | on | Resources x in Tsodyks–Markram | Running, verified |
 | D3 | SWR-triggered NMDAR depression | ripple; effect lasts hours | Ripples depress inputs that are not replayed | ✅ | on | `downscale.py`, on in the main runs since 2026-12-23: after each replay event, a synapse whose presynaptic cell fired and postsynaptic cell did not has its scale pulled toward 0.75 by 0.2·f(W) per spike, where f falls to 0 at W ≥ 1.5, so captured synapses are spared. Control synapses lose ~17% by 8 h, captured ones nothing ([report](https://github.com/max-talanov/tinyCA3/blob/main/reports/DOWNSCALING_D2_D3_D5_D6_2026-12-23.md)) | Candidate |
-| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | A1R, GABA_B, mGluR II/III lower release probability | ✅ | off (option) | `--a1r 0.15`: tonic A1R, release probability U of the recurrent synapses × 0.85, normalised to the original U, and the presynaptic calcium step c_pre × 0.85 with it (since 2026-12-25). Weaker tagging at encoding, so every class starts lower; by 8 h X and + and the controls are back where they were, but the cross-pattern synapses X→+ and +→X end 9% lower with D3 off and 16% lower with D3 on (below D3's sparing threshold); stored-pattern replays 79 → 41 (D3 off), 59 → 37 (D3 on) | A1R verified (`TMSynPI`), not in circuit |
+| D2 | Presynaptic GPCR inhibition | 50 ms–min; tonic for hours | A1R, GABA_B, mGluR II/III lower release probability | ✅ | on | `--a1r 0.15`, on in the main runs since 2026-12-28 (`--a1r 0` for off): tonic A1R, release probability U of the recurrent synapses × 0.85, normalised to the original U, and the presynaptic calcium step c_pre × 0.85 with it (since 2026-12-25). Weaker tagging at encoding, so every class starts lower; by 8 h X and + and the controls are back where they were, but the cross-pattern synapses X→+ and +→X end 9% lower with D3 off and 16% lower with D3 on (below D3's sparing threshold); stored-pattern replays 79 → 41 (D3 off), 59 → 37 (D3 on) | A1R verified (`TMSynPI`), not in circuit |
 | D4a | NMDAR → calcineurin/PP1 LTD | induction s–min | Moderate calcium favours phosphatases: AMPARs removed | ✅ | on | Depression above θ_d = 1.2; a depressed tag can be captured (z → −0.5) | Candidate |
 | D4b | Endocannabinoid → CB1 t-LTD | induction s–min | Post-before-pre lowers release via retrograde CB1 | — |  | | Candidate (developmental) |
 | D5 | PP1 depotentiation | min–tens of min | LFS soon after induction resets the tag | ✅ | off (option) | `--lfs --d5` (`depression.py`): 1 Hz × 30 pulses onto the X cells 5 min after encoding reset every tag set ≤ 15 min before on their synapses. The X memory is erased (W 1.53 → 1.00); with D3 on it is then downscaled to 0.80 | Candidate |
@@ -67,15 +67,15 @@ The last column gives this repository's status, for comparison.
 | D12 | CaMKIV/TNFα synaptic scaling | hours to days | Firing-rate homeostasis scales all weights | — |  | | Candidate |
 | D13 | Complement pruning, Rac1/cofilin | days to months | Weak synapses are removed | — |  | | Deferred |
 
-**Counts.** tinyCA3 implements **14 of the 23** processes and runs **11** of them in its main simulations
-(U1–U7, D1, D3, D4a, D8); D2, D5 and D6 are options, off by default. This repository runs 4 (U1, U2,
+**Counts.** tinyCA3 implements **14 of the 23** processes and runs **12** of them in its main simulations
+(U1–U7, D1, D2, D3, D4a, D8); D5 and D6 are options, off by default. This repository runs 4 (U1, U2,
 D1, and D2 as a verified mechanism) and plans 9. The [model comparison](plasticity_model_comparison_2026-12-17.md)
 of 2026-12-17 counts 10 for tinyCA3, from before D3 was switched on. With D2, D5 and D6 it implements 14.
 
 ## What the list shows
 
 - **tinyCA3 covers the upscaling chain, not the slow downscaling.** It implements 7 of 8 upscaling processes
-  but 7 of 15 downscaling ones (4 on, 3 options), and all seven act within hours (D1, D2, D3, D4a, D5, D6, D8).
+  but 7 of 15 downscaling ones (5 on, 2 options), and all seven act within hours (D1, D2, D3, D4a, D5, D6, D8).
 - **Nothing bounds or erodes a captured weight.** In tinyCA3, z saturates at +1 through its capture equation,
   but it never decays (D14) and never competes for PRPs (D9). Selective D3 lowers only the unstored weights; D5
   can erase a fresh memory, but only within ~15 min of encoding.

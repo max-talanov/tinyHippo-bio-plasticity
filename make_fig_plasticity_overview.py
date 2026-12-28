@@ -7,8 +7,8 @@
 2. docs/figures/plasticity_combination_chain.png (Figure 2): the chain of model states with the processes that raise
    (left) or lower (right) each one.
 3. docs/figures/plasticity_timescales_tinyCA3.png: Figure 1 with the processes that run in tinyCA3 marked (filled
-   circle, bold label) and those implemented but off by default with an open circle and a bold label (D2, D5, D6
-   since 2026-12-23); see
+   circle, bold label) and those implemented but off by default with an open circle and a bold label (D5, D6
+   since 2026-12-23; D2 until it was switched on, 2026-12-28); see
    docs/plasticity_processes_2026-12-22.md. The sets are TINYCA3_RUNNING and TINYCA3_BENCH below.
 Both were first drawn by hand; this script redraws them so they can be regenerated. No data, no seeds.
 Usage: python make_fig_plasticity_overview.py
@@ -47,8 +47,8 @@ UP_ROWS = [(f"{k} {UP_LABELS[k]}", *UP_SPANS[k], UP_COLOURS[k]) for k in UP_ORDE
 DOWN_ROWS = [(f"{k} {DOWN_LABELS[k]}", *DOWN_SPANS[k], DOWN_COLOURS[k]) for k in DOWN_ORDER]
 # Processes in tinyCA3 (github.com/max-talanov/tinyCA3), read from its code on 2026-12-22: running in the main
 # simulations, and coded on a test bench but off in the main runs. Same counts as plasticity_model_comparison_2026-12-17.md.
-TINYCA3_RUNNING = {"U1", "U2", "U3", "U4", "U5", "U6", "U7", "D1", "D3", "D4a", "D8"}   # D3 on since 2026-12-23
-TINYCA3_BENCH = {"D2", "D5", "D6"}                                     # options, off by default, 2026-12-23
+TINYCA3_RUNNING = {"U1", "U2", "U3", "U4", "U5", "U6", "U7", "D1", "D2", "D3", "D4a", "D8"}  # D3 on 12-23, D2 12-28
+TINYCA3_BENCH = {"D5", "D6"}                                           # options, off by default, 2026-12-23
 MARK = "#2E8B57"
 TICKS = [(MS, "1 ms"), (S, "1 s"), (MIN, "1 min"), (H, "1 h"), (D, "1 d"), (MO, "1 mo"), (YR, "1 yr"),
          (10 * YR, "10 yr")]
