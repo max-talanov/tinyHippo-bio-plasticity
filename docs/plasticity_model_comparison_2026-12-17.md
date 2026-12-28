@@ -1,6 +1,6 @@
 # This project against the most bio-plausible plasticity models and Michele Migliore's recent work
 
-Dec 17, 2026 · Max Talanov · Moved out of [the literature grades report](plasticity_literature_grades_2026-12-07.md), where it was added on Dec 15, 2026, and extended from the two level-10 models to the five highest positions of Table 3a · Khan 2023 added after a full-text check · Models on Izhikevich point neurons excluded (Arslan 2026) · Table 1 restricted to models with a neuron (Chindemi 2022, Ecker 2025 and Li 2016 added); models without a neuron moved to Table 1b
+Dec 17, 2026 · Max Talanov · Moved out of [the literature grades report](plasticity_literature_grades_2026-12-07.md), where it was added on Dec 15, 2026, and extended from the two level-10 models to the five highest positions of Table 3a · Khan 2023 added after a full-text check · Models on Izhikevich point neurons excluded (Arslan 2026) · Table 1 restricted to models with a neuron (Chindemi 2022, Ecker 2025 and Li 2016 added); models without a neuron moved to Table 1b · Updated Dec 28, 2026: recurrent wiring and memory storage compared with the CA1 network of Migliore's group (Table 2a)
 
 ## What this report compares
 
@@ -135,6 +135,25 @@ Other 2026 papers with him as co-author have no synaptic plasticity: a web tool 
 | Bio-plausibility level | No long-term rule | 🟨 about 5: the rule reads NMDAR subunit currents in compartmental cells, not calcium | 🟥 1 | No long-term rule yet; planned about 🟧 3 | 🟨 4 |
 | Code | ModelDB 2041699 | Built on ModelDB 151126 | ModelDB and EBRAINS-Italy, announced | GitHub | GitHub |
 
+**Recurrent excitation and where the memory is stored.**
+
+The storage-and-recall network of Migliore's group is the CA1 microcircuit of [Bianchi et al. 2014](https://pubmed.ncbi.nlm.nih.gov/24123649/), which Librizzi 2026 reuses. It is not organised by bidirectional excitatory projections between pyramidal cells; tinyCA3 is.
+
+**Table 2a.** Pyramidal-to-pyramidal (PC→PC) wiring and memory storage. The first column is read from the published [model code](https://github.com/ModelDBRepository/151126) of Bianchi 2014.
+
+| | CA1 network (Bianchi 2014) | tinyCA3 |
+| --- | --- | --- |
+| Pyramidal cells | 100 | 25 |
+| PC→PC wiring | Each cell receives 1 input from another, randomly chosen cell | All-to-all, in both directions |
+| PC→PC connections | 100 of 9,900 possible (about 1%) | 600 of 600 |
+| Bidirectional pairs | Only by chance: about 0.5 expected in the whole network | Every pair |
+| PC→PC plasticity | None: fixed weight (0.001 µS) | Release, tag and capture |
+| Where a memory is stored | Feedforward CA3→CA1 synapses | Recurrent PC→PC synapses |
+| What drives recall | CA3 input, in the theta half-cycle without EC input | A partial cue, completed through the recurrent synapses |
+
+- **Type of memory.** tinyCA3 is auto-associative: the cells of a pattern excite each other. The CA1 network has minimal recurrent excitation that plays no part in storage, so it is closer to a hetero-associative memory, which maps a CA3 input onto a CA1 pattern.
+- **Consequence.** Recall quality in the two networks measures different things, so the values should not be compared directly.
+
 **What Migliore's group has that this project lacks.**
 
 - **Cell models.** Their cells are morphologically detailed and checked against firing data, including a CA3 pyramidal cell with three firing types. tinyCA3 uses Bezaire channels, which were fitted for CA1, in a three-section CA3 cell.
@@ -163,6 +182,7 @@ Other 2026 papers with him as co-author have no synaptic plasticity: a web tool 
 - The columns for Chindemi 2022, Ecker 2025, Li 2016, Graupner & Brunel 2007, Antunes 2018 and Smolen 2012 were added on 17 December 2026 from the full texts already read for the literature report. Fields marked "Not checked" were not found in those texts.
 - Table 1 ranks models with a neuron by the bio-plausibility scale, which sets the level by the plasticity mechanism first. A calcium rule in detailed cells (level 5) therefore ranks below biochemistry without a neuron (levels 6–7); this is why Table 1b exists.
 - The Khan 2023 article itself is paywalled. Its column comes from Chapter 3 of the first author's thesis and from the *MethodsX* paper, which describe the same model. The published article may differ from the thesis.
+- Table 2a describes the 2014 code. Bianchi 2014 itself was read only as an abstract. Librizzi 2026 states that the connections other than CA3→CA1 are modelled as in Bianchi 2014; its own code was not checked.
 
 ## Sources
 
@@ -183,10 +203,11 @@ Other 2026 papers with him as co-author have no synaptic plasticity: a web tool 
   - Its model in full: Khan 2021, *Mathematical modelling of synaptic tagging and capture mechanisms to investigate morphological changes during synaptic plasticity*, PhD thesis, Lincoln University, Chapter 3. [Research archive](https://researcharchive.lincoln.ac.nz/entities/publication/43e36d2a-ac8b-464d-b547-f77184db662b)
   - Khan, Kulasiri & Samarasinghe 2023 †, *MethodsX* 10:102070; full text. [PMID 36879764](https://pubmed.ncbi.nlm.nih.gov/36879764/)
 
-**Michele Migliore's recent work.** Read in full; not part of the counts in the literature report.
+**Michele Migliore's recent work, and the 2014 network of Table 2a.** Read in full, except Bianchi 2014; not part of the counts in the literature report.
 
 - Fiasconaro, Arenare, Migliore & Migliore 2026 †, Research Square preprint, posted 24 November 2026, not peer-reviewed; full text. [doi:10.21203/rs.3.rs-11597553/v1](https://doi.org/10.21203/rs.3.rs-11597553/v1)
 - Librizzi, Seppälä, Linne, Migliore & Saudargiene 2026 †, *Front Comput Neurosci*; full text. [PMID 42889214](https://pubmed.ncbi.nlm.nih.gov/42889214/)
 - Manara, Mele & Migliore 2025 †, *Sci Rep*; full text. [PMID 40998967](https://pubmed.ncbi.nlm.nih.gov/40998967/)
+- Bianchi et al. 2014 †, *Hippocampus* 24:165–177; abstract and model code. [PMID 24123649](https://pubmed.ncbi.nlm.nih.gov/24123649/), [ModelDB 151126](https://modeldb.science/151126)
 
 † published 2012 or later.
