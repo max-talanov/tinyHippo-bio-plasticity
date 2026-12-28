@@ -7,7 +7,8 @@
 2. docs/figures/plasticity_combination_chain.png (Figure 2): the chain of model states with the processes that raise
    (left) or lower (right) each one.
 3. docs/figures/plasticity_timescales_tinyCA3.png: Figure 1 with the processes that run in tinyCA3 marked (filled
-   circle, bold label) and any coded only on a tinyCA3 bench marked with an open circle (D2, D5, D6 since 2026-12-23); see
+   circle, bold label) and those implemented but off by default with an open circle and a bold label (D2, D5, D6
+   since 2026-12-23); see
    docs/plasticity_processes_2026-12-22.md. The sets are TINYCA3_RUNNING and TINYCA3_BENCH below.
 Both were first drawn by hand; this script redraws them so they can be regenerated. No data, no seeds.
 Usage: python make_fig_plasticity_overview.py
@@ -92,10 +93,10 @@ def timescales(out="docs/figures/plasticity_timescales_all.png", running=None, b
     text(ax, 42, y_bottom + 30, "dotted = extended or recurring tail", 19, colour=GREY)
     if marked:
         ax.scatter([50], [y_bottom + 64], s=150, color=MARK, zorder=3)
-        text(ax, 64, y_bottom + 64, f"running in tinyCA3 ({len(running)})", 19)
+        text(ax, 64, y_bottom + 64, f"implemented in tinyCA3, on in its main runs ({len(running)})", 19)
         if bench:
-            ax.scatter([340], [y_bottom + 64], s=150, facecolor="white", edgecolor=MARK, linewidth=2, zorder=3)
-            text(ax, 354, y_bottom + 64, f"coded in tinyCA3, off by default ({len(bench)})", 19)
+            ax.scatter([590], [y_bottom + 64], s=150, facecolor="white", edgecolor=MARK, linewidth=2, zorder=3)
+            text(ax, 604, y_bottom + 64, f"implemented in tinyCA3, off by default ({len(bench)})", 19)
 
     y = top - row * 0.55
     for title, rows, key in (("Upscaling", UP_ROWS, hot(3)[1]), ("Downscaling", DOWN_ROWS, cold(3)[1])):
@@ -108,7 +109,7 @@ def timescales(out="docs/figures/plasticity_timescales_all.png", running=None, b
                 ax.scatter([50], [y], s=150, color=MARK, zorder=3)
             elif pid in bench:
                 ax.scatter([50], [y], s=150, facecolor="white", edgecolor=MARK, linewidth=2, zorder=3)
-            text(ax, x_label, y, label, 20, weight="bold" if pid in running else "normal")
+            text(ax, x_label, y, label, 20, weight="bold" if pid in running | bench else "normal")
             if tail:
                 xs = np.arange(x_of(b) + 9, x_of(tail), 9)
                 ax.scatter(xs, np.full_like(xs, y), s=16, color=lighten(colour, 0.35), zorder=2, lw=0)
@@ -197,5 +198,5 @@ def chain(out="docs/figures/plasticity_combination_chain.png"):
 if __name__ == "__main__":
     timescales()
     timescales("docs/figures/plasticity_timescales_tinyCA3.png", TINYCA3_RUNNING, TINYCA3_BENCH,
-               "The overlapping plasticity processes, and which run in tinyCA3")
+               "The overlapping plasticity processes, and which are implemented in tinyCA3")
     chain()
